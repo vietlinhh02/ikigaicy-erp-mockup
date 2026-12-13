@@ -547,17 +547,27 @@
     align-items: flex-start;
   }
   .avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
     background: var(--surface);
     border: 1px solid var(--border);
-    color: var(--foreground);
-    font-weight: 600;
-    display: grid;
-    place-items: center;
+    overflow: hidden;
+    display: block;
+    object-fit: cover;
     flex-shrink: 0;
   }
+  .avatar-sm {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    object-fit: cover;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .inline-user { display: inline-flex; align-items: center; gap: 7px; }
   .pipeline-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: start; }
   .tasks-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: start; }
   .k-col { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; min-height: 360px; }
@@ -790,19 +800,20 @@
 
       <div class="dd-wrap">
         <button type="button" class="toggle-pill" id="roleDropdownBtn">
+          <img class="avatar-sm" id="roleBtnAvatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=HoangAdmin&amp;backgroundColor=e6f3fe" alt="Avatar" />
           <span id="roleBtnLabel">CEO / Admin</span><span data-ico="chevron"></span>
         </button>
         <div class="dd-menu" id="roleDropdownMenu">
           <button type="button" class="dd-item active" data-role-opt="ADMIN">
-            <span data-ico="shield"></span>
+            <img class="avatar-sm" src="https://api.dicebear.com/9.x/notionists/svg?seed=HoangAdmin&amp;backgroundColor=e6f3fe" alt="Hoàng" />
             <span>CEO / Admin (Hoàng)<span class="dd-item-desc">Xem toàn bộ công ty &amp; Nhân sự</span></span>
           </button>
           <button type="button" class="dd-item" data-role-opt="SALES">
-            <span data-ico="users"></span>
+            <img class="avatar-sm" src="https://api.dicebear.com/9.x/notionists/svg?seed=LinhSaleA&amp;backgroundColor=dbeddb" alt="Linh" />
             <span>Sale A (Linh)<span class="dd-item-desc">Chỉ thấy khách &amp; TK của mình</span></span>
           </button>
           <button type="button" class="dd-item" data-role-opt="AM">
-            <span data-ico="building"></span>
+            <img class="avatar-sm" src="https://api.dicebear.com/9.x/notionists/svg?seed=HaiAM&amp;backgroundColor=fff5ed" alt="Hải" />
             <span>AM / Vận hành (Hải)<span class="dd-item-desc">Sửa cờ sync &amp; gắn Ad Account</span></span>
           </button>
         </div>
@@ -934,6 +945,8 @@
   }
   const fmtUsd = n => '$' + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
   const fmtVnd = n => Number(n || 0).toLocaleString('vi-VN') + ' ₫';
+  const avatarUrl = seed => `https://api.dicebear.com/9.x/notionists/svg?seed=${encodeURIComponent(seed)}&backgroundColor=f1f1ef,e6f3fe,fff5ed,dbeddb`;
+  const avatarHtml = (seed, sm = false) => `<img class="${sm ? 'avatar-sm' : 'avatar'}" src="${avatarUrl(seed)}" alt="${seed}" loading="lazy" />`;
   const getCustomer = cid => state.customers.find(c => c.id === cid) || null;
   const scopedCustomers = () => state.role === 'SALES' ? state.customers.filter(c => c.ownerId === 2) : state.customers;
   const scopedAccounts = () => {
@@ -984,7 +997,10 @@
     if (hideEmp && state.route === 'employees') state.route = 'dashboard';
     document.querySelectorAll('.sb-item').forEach(b => b.classList.toggle('active', b.dataset.route === state.route));
     const roleLabels = { ADMIN: 'CEO / Admin', SALES: 'Sale A (Linh)', AM: 'AM / Vận hành' };
+    const roleSeeds = { ADMIN: 'HoangAdmin', SALES: 'LinhSaleA', AM: 'HaiAM' };
     document.getElementById('roleBtnLabel').textContent = roleLabels[state.role] || state.role;
+    const rAv = document.getElementById('roleBtnAvatar');
+    if (rAv) rAv.src = avatarUrl(roleSeeds[state.role] || 'Ikigai');
     document.querySelectorAll('[data-role-opt]').forEach(el => el.classList.toggle('active', el.dataset.roleOpt === state.role));
   }
 
@@ -1102,7 +1118,7 @@
           <tbody>${saleGroups.map(g => {
             const pct = g.pUsd > 0 ? (((g.yUsd - g.pUsd) / g.pUsd) * 100).toFixed(1) : '0.0';
             return `<tr class="clickable" data-sale-detail="${encodeURIComponent(g.name)}">
-              <td><strong>${g.name}</strong></td><td class="num">${g.total}</td>
+              <td><span class="inline-user">${avatarHtml(g.name, true)}<strong>${g.name}</strong></span></td><td class="num">${g.total}</td>
               <td class="num"><span class="badge b-green">${g.active}</span></td>
               <td class="num"><span class="badge b-amber">${g.weak}</span></td>
               <td class="num"><span class="badge b-pink">${g.zero}</span></td>
@@ -1145,7 +1161,7 @@
           <tbody>${saleGroups.map(g => {
             const kpiPct = Math.min(100, Math.round((g.monthUsd / g.targetUsd) * 100));
             return `<tr class="clickable" data-sale-detail="${encodeURIComponent(g.name)}">
-              <td><strong>${g.name}</strong></td>
+              <td><span class="inline-user">${avatarHtml(g.name, true)}<strong>${g.name}</strong></span></td>
               <td class="num">${g.total}</td>
               <td class="num"><span class="badge b-green">${g.active}</span></td>
               <td class="num"><span class="badge b-amber">${g.weak}</span></td>
@@ -1312,8 +1328,8 @@
         <button class="btn btn-primary" id="btnNewEmp">${ICONS.plus} Tạo nhân viên</button>
       </div>`;
     document.getElementById('mainView').innerHTML = state.empView === 'kanban'
-      ? `<div class="kanban-grid">${list.map(e => `<div class="emp-card"><div class="avatar">${e.name.split(' ').slice(-1)[0][0]}</div><div style="flex:1;min-width:0;"><div style="font-weight:600;">${e.name}</div><div style="font-size:12px;color:var(--muted-foreground);">${e.email}</div><div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;"><span class="badge b-blue">${e.role}</span><span class="badge b-gray">${e.team}</span>${statusBadge(e.status)}</div><div style="margin-top:10px;"><button class="btn btn-sm" data-toggle-emp="${e.id}">${e.status === 'active' ? 'Khóa' : 'Mở khóa'}</button></div></div></div>`).join('')}</div>`
-      : `<div class="panel"><div class="table-wrap"><table><thead><tr><th>Họ tên</th><th>Email</th><th>Team</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${list.map(e => `<tr><td><strong>${e.name}</strong></td><td>${e.email}</td><td>${e.team}</td><td><span class="badge b-blue">${e.role}</span></td><td>${statusBadge(e.status)}</td><td><button class="btn btn-sm" data-toggle-emp="${e.id}">${e.status === 'active' ? 'Khóa' : 'Mở khóa'}</button></td></tr>`).join('')}</tbody></table></div></div>`;
+      ? `<div class="kanban-grid">${list.map(e => `<div class="emp-card">${avatarHtml(e.email || e.name)}<div style="flex:1;min-width:0;"><div style="font-weight:600;">${e.name}</div><div style="font-size:12px;color:var(--muted-foreground);">${e.email}</div><div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;"><span class="badge b-blue">${e.role}</span><span class="badge b-gray">${e.team}</span>${statusBadge(e.status)}</div><div style="margin-top:10px;"><button class="btn btn-sm" data-toggle-emp="${e.id}">${e.status === 'active' ? 'Khóa' : 'Mở khóa'}</button></div></div></div>`).join('')}</div>`
+      : `<div class="panel"><div class="table-wrap"><table><thead><tr><th>Họ tên</th><th>Email</th><th>Team</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${list.map(e => `<tr><td><span class="inline-user">${avatarHtml(e.email || e.name, true)}<strong>${e.name}</strong></span></td><td>${e.email}</td><td>${e.team}</td><td><span class="badge b-blue">${e.role}</span></td><td>${statusBadge(e.status)}</td><td><button class="btn btn-sm" data-toggle-emp="${e.id}">${e.status === 'active' ? 'Khóa' : 'Mở khóa'}</button></td></tr>`).join('')}</tbody></table></div></div>`;
     bindSearch();
     document.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { state.empView = b.dataset.ev; render(); });
     document.querySelectorAll('[data-toggle-emp]').forEach(b => b.onclick = () => {
@@ -1360,7 +1376,7 @@
               <div class="k-card-title">${c.name}</div>
               <div style="font-size:12px;color:var(--muted-foreground);">${c.contact}</div>
               <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;"><span class="badge b-amber">Fee ${c.feePct}%</span><span class="badge b-blue">${state.adAccounts.filter(a => a.customerId === c.id).length} TK</span>${c.spendYesterdayUsd > 0 ? `<span class="badge b-green">${fmtUsd(c.spendYesterdayUsd)}/ngày</span>` : ''}</div>
-              <div class="k-card-meta"><span>${c.ownerName}</span><span>AM: ${c.amName}</span></div>
+              <div class="k-card-meta"><span class="inline-user">${avatarHtml(c.ownerName, true)}${c.ownerName}</span><span>AM: ${c.amName}</span></div>
             </div>`).join('')}
           </div>`;
         }).join('')}</div>`
