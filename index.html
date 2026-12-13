@@ -800,13 +800,13 @@
 
       <div class="dd-wrap">
         <button type="button" class="toggle-pill" id="roleDropdownBtn">
-          <img class="avatar-sm" id="roleBtnAvatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=HoangAdmin&amp;backgroundColor=e6f3fe" alt="Avatar" />
+          <img class="avatar-sm" id="roleBtnAvatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=HopAdmin&amp;backgroundColor=e6f3fe" alt="Avatar" />
           <span id="roleBtnLabel">CEO / Admin</span><span data-ico="chevron"></span>
         </button>
         <div class="dd-menu" id="roleDropdownMenu">
           <button type="button" class="dd-item active" data-role-opt="ADMIN">
-            <img class="avatar-sm" src="https://api.dicebear.com/9.x/notionists/svg?seed=HoangAdmin&amp;backgroundColor=e6f3fe" alt="Hoàng" />
-            <span>CEO / Admin (Hoàng)<span class="dd-item-desc">Xem toàn bộ công ty &amp; Nhân sự</span></span>
+            <img class="avatar-sm" src="https://api.dicebear.com/9.x/notionists/svg?seed=HopAdmin&amp;backgroundColor=e6f3fe" alt="Hợp" />
+            <span>CEO / Admin (Hợp)<span class="dd-item-desc">Xem toàn bộ công ty &amp; Nhân sự</span></span>
           </button>
           <button type="button" class="dd-item" data-role-opt="SALES">
             <img class="avatar-sm" src="https://api.dicebear.com/9.x/notionists/svg?seed=LinhSaleA&amp;backgroundColor=dbeddb" alt="Linh" />
@@ -913,7 +913,7 @@
     selectedAdIds: new Set(),
     lastSync: '13/12/2026 19:15',
     employees: [
-      { id: 1, name: 'Nguyễn Minh Hoàng', email: 'hoangnm@ikigaicy.vn', role: 'ADMIN', team: 'Ban Giám Đốc', status: 'active' },
+      { id: 1, name: 'Hợp (CEO)', email: 'hop@ikigaicy.vn', role: 'ADMIN', team: 'Ban Giám Đốc', status: 'active' },
       { id: 2, name: 'Trần Nhật Linh (Sale A)', email: 'linhtn@ikigaicy.vn', role: 'SALES', team: 'Global Team 1', status: 'active', targetUsd: 700000 },
       { id: 3, name: 'Phạm Quang Anh (Sale B)', email: 'anhpq@ikigaicy.vn', role: 'SALES', team: 'Global Team 1', status: 'active', targetUsd: 450000 },
       { id: 4, name: 'Lê Hải (AM Vận hành)', email: 'hail@ikigaicy.vn', role: 'AM', team: 'Vận hành TikTok', status: 'active' },
@@ -1020,7 +1020,7 @@
     if (hideEmp && state.route === 'employees') state.route = 'dashboard';
     document.querySelectorAll('.sb-item').forEach(b => b.classList.toggle('active', b.dataset.route === state.route));
     const roleLabels = { ADMIN: 'CEO / Admin', SALES: 'Sale A (Linh)', AM: 'AM / Vận hành' };
-    const roleSeeds = { ADMIN: 'HoangAdmin', SALES: 'LinhSaleA', AM: 'HaiAM' };
+    const roleSeeds = { ADMIN: 'HopAdmin', SALES: 'LinhSaleA', AM: 'HaiAM' };
     document.getElementById('roleBtnLabel').textContent = roleLabels[state.role] || state.role;
     const rAv = document.getElementById('roleBtnAvatar');
     if (rAv) rAv.src = avatarUrl(roleSeeds[state.role] || 'Ikigai');
