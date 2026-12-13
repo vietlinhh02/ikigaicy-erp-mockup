@@ -1,72 +1,128 @@
 <!-- CENSUS:
-  PALETTE: bg=#F8FAFC surface=#FFFFFF surface-subtle=#F1F5F9 border=#E2E8F0 border-strong=#CBD5E1 text=#0F172A text-secondary=#475569 muted=#64748B accent=#4F46E5 accent-hover=#4338CA accent-soft=#EEF2FF brand-odoo=#714B67 teal=#0D9488 teal-soft=#F0FDFA green=#15803D green-soft=#DCFCE7 amber=#B45309 amber-soft=#FEF3C7 red=#B91C1C red-soft=#FEE2E2 blue=#1D4ED8 blue-soft=#DBEAFE
-  TEMPERATURE: cool
-  PHOTOS: 6 avatar initials 36x36px (no external photo dependency, crisp vector typography)
-  ITEMS PER SECTION: 7 sidebar nav items across 5 groups, 4-5 KPI cards, 1 14-day SVG chart, 3-9 table rows per view, 4 CRM pipeline columns, 5 TikTok Tasks columns
-  CUT OFF AT EDGE: none (fluid 1440x900 desktop frame with internal scroll)
-  SCROLL CUE: custom slim vertical scrollbar on main content area
-  ACTIVE STATES: Sidebar active item: accent-soft background + accent text + 3px left accent indicator bar + bold weight; Active subtab: accent bottom border (2px) + accent text
-  BUTTON FILLS: Primary: filled (accent), Secondary: outlined (surface + border), Action/Approve: filled (teal), Danger: soft-tint (red-soft + red text)
+  PALETTE: background=#ffffff app-bg=#f7f6f3 surface=#f6f5f4 ink=#191918 muted=#6f6e69 accent=#2383e2 accent-hover=#1b6ec2 tint-blue=#f2f9ff tint-blue-ink=#1b6ec2 tint-amber=#fff5ed tint-amber-ink=#9a5010 tint-pink=#fbebf4 tint-pink-ink=#c0264b tint-green=#dbeddb tint-green-ink=#1f4d3a
+  TEMPERATURE: warm-stone
+  PHOTOS: 6 crisp geometric initials avatars (36x36px, zero external image hosts)
+  ITEMS PER SECTION: 8 sidebar items across 4 groups (3.4 expanded to 4 screens; 3.5 removed), 1 unified 4-cell KPI rail, 14-day SVG velocity chart, 4-9 table rows, 4 CRM pipeline columns, 5 TikTok Tasks columns
+  CUT OFF AT EDGE: none
+  SCROLL CUE: slim vertical scrollbar on main canvas
+  ACTIVE STATES: Sidebar active item: accent-wash background + foreground bold + 2px left accent bar; Active subtab: 2px bottom accent underline
+  BUTTON FILLS: Primary: filled (accent), Secondary: outlined (background + border), Approve/Export: filled-dark (ink), Danger: tint-pink
 -->
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ikigaicy ERP — Interactive Spec Mockup v2</title>
+<title>Ikigaicy ERP — Folio Workspace Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-  :root {
-    --bg: #F8FAFC;
-    --surface: #FFFFFF;
-    --surface-subtle: #F1F5F9;
-    --border: #E2E8F0;
-    --border-strong: #CBD5E1;
-    --text: #0F172A;
-    --text-secondary: #475569;
-    --muted: #64748B;
-    --accent: #4F46E5;
-    --accent-hover: #4338CA;
-    --accent-soft: #EEF2FF;
-    --brand-odoo: #714B67;
-    --teal: #0D9488;
-    --teal-soft: #F0FDFA;
-    --green: #15803D;
-    --green-soft: #DCFCE7;
-    --amber: #B45309;
-    --amber-soft: #FEF3C7;
-    --red: #B91C1C;
-    --red-soft: #FEE2E2;
-    --blue: #1D4ED8;
-    --blue-soft: #DBEAFE;
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-    --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.16);
+  :root, [data-theme="light"] {
+    color-scheme: light;
+    --background: #ffffff;
+    --app-bg: #f7f6f3;
+    --surface: #f6f5f4;
+    --card: #ffffff;
+    --popover: #ffffff;
+    --foreground: #191918;
+    --muted: #f1f1ef;
+    --muted-foreground: #6f6e69;
+    --accent: #2383e2;
+    --accent-hover: #1b6ec2;
+    --accent-foreground: #ffffff;
+    --accent-wash: rgba(35, 131, 226, 0.12);
+    --cta-dark: #191918;
+    --cta-dark-ink: #ffffff;
+    --border: rgba(25, 25, 24, 0.12);
+    --border-strong: rgba(25, 25, 24, 0.22);
+    --input: rgba(25, 25, 24, 0.16);
+    --topbar-bg: rgba(246, 245, 244, 0.88);
+    --backdrop: rgba(25, 25, 24, 0.45);
+    --fl-tint-blue: #f2f9ff;
+    --fl-tint-blue-ink: #1b6ec2;
+    --fl-tint-blue-border: rgba(35, 131, 226, 0.24);
+    --fl-tint-amber: #fff5ed;
+    --fl-tint-amber-ink: #9a5010;
+    --fl-tint-amber-border: rgba(217, 115, 13, 0.26);
+    --fl-tint-pink: #fbebf4;
+    --fl-tint-pink-ink: #c0264b;
+    --fl-tint-pink-border: rgba(235, 87, 87, 0.28);
+    --fl-tint-green: #dbeddb;
+    --fl-tint-green-ink: #1f4d3a;
+    --fl-tint-green-border: rgba(31, 77, 58, 0.24);
+    --fl-shadow-card: 0 0.7px 1.46px rgba(0, 0, 0, 0.016), 0 3px 9px rgba(0, 0, 0, 0.03);
+    --fl-shadow-popover: 0 12px 32px -8px rgba(15, 15, 15, 0.14), 0 0 0 1px rgba(15, 15, 15, 0.06);
+    --radius: 0.375rem;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
   }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --background: #191918;
+    --app-bg: #242423;
+    --surface: #20201f;
+    --card: #20201f;
+    --popover: #262625;
+    --foreground: #f4f4f2;
+    --muted: #262625;
+    --muted-foreground: #a6a5a0;
+    --accent: #4493f8;
+    --accent-hover: #69a9ff;
+    --accent-foreground: #09131e;
+    --accent-wash: rgba(68, 147, 248, 0.18);
+    --cta-dark: #f4f4f2;
+    --cta-dark-ink: #191918;
+    --border: rgba(244, 244, 242, 0.13);
+    --border-strong: rgba(244, 244, 242, 0.24);
+    --input: rgba(244, 244, 242, 0.18);
+    --topbar-bg: rgba(32, 32, 31, 0.88);
+    --backdrop: rgba(10, 10, 10, 0.72);
+    --fl-tint-blue: #132132;
+    --fl-tint-blue-ink: #60a5fa;
+    --fl-tint-blue-border: rgba(96, 165, 250, 0.28);
+    --fl-tint-amber: #261c12;
+    --fl-tint-amber-ink: #fdba74;
+    --fl-tint-amber-border: rgba(251, 191, 36, 0.28);
+    --fl-tint-pink: #281520;
+    --fl-tint-pink-ink: #f472b6;
+    --fl-tint-pink-border: rgba(244, 114, 182, 0.28);
+    --fl-tint-green: #163628;
+    --fl-tint-green-ink: #6ee7b7;
+    --fl-tint-green-border: rgba(110, 231, 183, 0.28);
+    --fl-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.35);
+    --fl-shadow-popover: 0 16px 40px -8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(244, 244, 242, 0.1);
+  }
+
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: "lnum" 1, "locl" 0, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    background: var(--app-bg);
+    color: var(--foreground);
     font-size: 13.5px;
     line-height: 1.5;
     display: flex;
     overflow: hidden;
   }
-  .num { font-variant-numeric: tabular-nums; text-align: right; }
-  button, select, input, textarea { font-family: inherit; font-size: inherit; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+  button, select, input, textarea { font-family: inherit; font-size: inherit; color: inherit; }
   code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12px;
-    background: var(--surface-subtle);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--muted);
     padding: 2px 6px;
-    border-radius: 5px;
-    color: var(--text);
+    border-radius: 4px;
+    border: 1px solid var(--border);
   }
 
   /* Sidebar */
   .sidebar {
-    width: 256px;
+    width: 252px;
     flex-shrink: 0;
     background: var(--surface);
     border-right: 1px solid var(--border);
@@ -83,35 +139,37 @@
     gap: 10px;
   }
   .sb-logo {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: var(--accent);
-    color: var(--surface);
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: var(--cta-dark);
+    color: var(--cta-dark-ink);
     display: grid;
     place-items: center;
-    font-weight: 800;
-    font-size: 15px;
-  }
-  .sb-title { font-weight: 700; font-size: 14.5px; letter-spacing: -0.01em; }
-  .sb-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
-
-  .sb-nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
-  .sb-group {
-    font-size: 10.5px;
     font-weight: 700;
+    font-size: 13px;
+    letter-spacing: -0.02em;
+  }
+  .sb-title { font-weight: 600; font-size: 14px; letter-spacing: -0.015em; }
+  .sb-sub { font-size: 11px; color: var(--muted-foreground); }
+
+  .sb-nav { flex: 1; overflow-y: auto; padding: 10px; }
+  .sb-group {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    padding: 10px 10px 5px;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+    padding: 12px 8px 4px;
   }
   .sb-item {
     width: 100%;
     border: none;
     background: transparent;
-    color: var(--text-secondary);
-    padding: 8px 10px;
-    border-radius: 8px;
+    color: var(--muted-foreground);
+    padding: 7px 10px;
+    border-radius: var(--radius);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -120,39 +178,42 @@
     margin-bottom: 2px;
     position: relative;
     text-align: left;
+    font-size: 13px;
     font-weight: 500;
-    transition: background 0.12s, color 0.12s;
+    transition: background 150ms, color 150ms;
   }
-  .sb-item:hover { background: var(--surface-subtle); color: var(--text); }
+  .sb-item:hover { background: var(--muted); color: var(--foreground); }
   .sb-item.active {
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--accent-wash);
+    color: var(--foreground);
     font-weight: 600;
   }
   .sb-item.active::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 6px;
-    bottom: 6px;
-    width: 3px;
-    border-radius: 0 3px 3px 0;
+    top: 5px;
+    bottom: 5px;
+    width: 2.5px;
+    border-radius: 2px;
     background: var(--accent);
   }
-  .sb-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .sb-item-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .sb-item.hidden { display: none; }
   .sb-spec-pill {
+    font-family: var(--font-mono);
     font-size: 10.5px;
-    font-weight: 600;
-    padding: 1px 6px;
-    border-radius: 5px;
-    background: var(--surface-subtle);
-    color: var(--muted);
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    color: var(--muted-foreground);
     flex-shrink: 0;
   }
   .sb-item.active .sb-spec-pill {
-    background: var(--surface);
-    color: var(--accent);
+    border-color: var(--fl-tint-blue-border);
+    background: var(--fl-tint-blue);
+    color: var(--fl-tint-blue-ink);
   }
 
   .sb-foot {
@@ -160,7 +221,7 @@
     border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   /* Main Shell */
@@ -170,10 +231,12 @@
     display: flex;
     flex-direction: column;
     height: 100vh;
+    background: var(--app-bg);
   }
   .topbar {
     height: 56px;
-    background: var(--surface);
+    background: var(--topbar-bg);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
     padding: 0 22px;
     display: flex;
@@ -183,8 +246,8 @@
     flex-shrink: 0;
   }
   .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .tb-crumb { font-weight: 700; font-size: 15px; white-space: nowrap; }
-  .tb-right { display: flex; align-items: center; gap: 10px; }
+  .tb-crumb { font-weight: 600; font-size: 15px; letter-spacing: -0.015em; white-space: nowrap; }
+  .tb-right { display: flex; align-items: center; gap: 8px; }
 
   .toggle-pill {
     display: inline-flex;
@@ -192,38 +255,39 @@
     gap: 6px;
     padding: 5px 10px;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
+    border-radius: var(--radius);
+    background: var(--background);
     cursor: pointer;
     font-size: 12px;
-    font-weight: 600;
-    color: var(--text-secondary);
+    font-weight: 500;
+    color: var(--muted-foreground);
   }
+  .toggle-pill:hover { background: var(--surface); color: var(--foreground); }
   .toggle-pill.on {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--accent);
+    border-color: var(--fl-tint-blue-border);
+    background: var(--fl-tint-blue);
+    color: var(--fl-tint-blue-ink);
   }
 
   .role-box {
     display: flex;
     align-items: center;
     gap: 6px;
-    background: var(--surface-subtle);
+    background: var(--background);
     border: 1px solid var(--border);
-    padding: 4px 8px;
-    border-radius: 8px;
+    padding: 3px 8px;
+    border-radius: var(--radius);
     font-size: 12px;
-    color: var(--text-secondary);
+    color: var(--muted-foreground);
   }
   .role-box select {
     border: none;
-    background: var(--surface);
-    color: var(--text);
+    background: transparent;
+    color: var(--foreground);
     font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 5px;
+    padding: 2px 4px;
     cursor: pointer;
+    outline: none;
   }
 
   /* Task ID Badges */
@@ -231,34 +295,25 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 6px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--fl-tint-amber);
+    color: var(--fl-tint-amber-ink);
+    border: 1px solid var(--fl-tint-amber-border);
     cursor: pointer;
     white-space: nowrap;
-    transition: transform 0.1s, box-shadow 0.1s;
+    transition: transform 120ms, opacity 120ms;
   }
-  .task-tag:hover {
-    border-color: var(--accent);
-    box-shadow: var(--shadow-sm);
-    transform: translateY(-1px);
-  }
+  .task-tag:hover { transform: translateY(-1px); opacity: 0.9; }
   body.hide-task-ids .task-tag { display: none; }
 
-  .content-scroll {
-    flex: 1;
-    overflow-y: auto;
-    padding: 18px 22px 36px;
-  }
-  .content-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+  .content-scroll { flex: 1; overflow-y: auto; padding: 18px 22px 36px; }
+  .content-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
   .content-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
 
-  /* Action Bar */
   .page-header {
     display: flex;
     flex-wrap: wrap;
@@ -268,132 +323,143 @@
     margin-bottom: 16px;
   }
   .ph-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .ph-sub { color: var(--muted); font-size: 12.5px; }
+  .ph-sub { color: var(--muted-foreground); font-size: 12.5px; }
   .ph-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   /* Buttons & Inputs */
   .btn {
     border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    padding: 7px 12px;
-    border-radius: 8px;
-    font-weight: 600;
+    background: var(--background);
+    color: var(--foreground);
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    font-weight: 500;
     font-size: 12.5px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     text-decoration: none;
+    transition: background 150ms;
   }
-  .btn:hover { background: var(--surface-subtle); }
-  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
-  .btn-primary:hover { background: var(--accent-hover); }
-  .btn-teal { background: var(--teal); border-color: var(--teal); color: var(--surface); }
-  .btn-teal:hover { opacity: 0.92; }
-  .btn-danger { background: var(--red-soft); border-color: var(--red-soft); color: var(--red); }
-  .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+  .btn:hover { background: var(--surface); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-foreground); }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-dark { background: var(--cta-dark); border-color: var(--cta-dark); color: var(--cta-dark-ink); }
+  .btn-dark:hover { opacity: 0.9; }
+  .btn-danger { background: var(--fl-tint-pink); border-color: var(--fl-tint-pink-border); color: var(--fl-tint-pink-ink); }
+  .btn-sm { padding: 4px 8px; font-size: 12px; }
 
   .search-input, .filter-select {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 7px 11px;
-    background: var(--surface);
-    color: var(--text);
+    border: 1px solid var(--input);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    background: var(--background);
+    color: var(--foreground);
     font-size: 12.5px;
   }
-  .search-input { min-width: 230px; }
+  .search-input:focus, .filter-select:focus { border-color: var(--accent); outline: none; }
+  .search-input { min-width: 220px; }
+
   .view-switch {
     display: inline-flex;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius);
     overflow: hidden;
-    background: var(--surface);
+    background: var(--background);
   }
   .view-switch button {
     border: none;
     background: transparent;
-    padding: 6px 11px;
+    padding: 5px 10px;
     cursor: pointer;
-    color: var(--muted);
-    font-weight: 600;
+    color: var(--muted-foreground);
+    font-weight: 500;
     font-size: 12px;
   }
-  .view-switch button.active { background: var(--accent); color: var(--surface); }
+  .view-switch button.active { background: var(--accent); color: var(--accent-foreground); }
 
-  /* KPI Cards */
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
-  .kpi-grid-5 { grid-template-columns: repeat(5, 1fr); }
-  .kpi-card {
-    background: var(--surface);
+  /* Unified Folio Metric Rail */
+  .metric-rail {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 14px 16px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--fl-shadow-card);
+    margin-bottom: 16px;
+    overflow: hidden;
   }
+  .metric-cell {
+    padding: 15px 18px;
+    border-right: 1px solid var(--border);
+  }
+  .metric-cell:last-child { border-right: none; }
   .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .kpi-val { font-size: 22px; font-weight: 800; margin: 7px 0 4px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .kpi-meta { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .up { color: var(--green); font-weight: 700; }
-  .down { color: var(--red); font-weight: 700; }
+  .kpi-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-family: var(--font-mono); font-size: 23px; font-weight: 600; margin: 6px 0 4px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kpi-meta { font-size: 12px; color: var(--muted-foreground); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .up { color: var(--fl-tint-green-ink); font-weight: 600; }
+  .down { color: var(--fl-tint-pink-ink); font-weight: 600; }
 
   /* Panels & Tables */
-  .two-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .two-col { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; margin-bottom: 16px; }
   .panel {
-    background: var(--surface);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--fl-shadow-card);
     overflow: hidden;
     margin-bottom: 16px;
   }
   .panel-head {
-    padding: 12px 16px;
+    padding: 11px 16px;
     border-bottom: 1px solid var(--border);
+    background: var(--surface);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
   }
   .panel-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .panel-title { font-weight: 700; font-size: 14px; margin: 0; }
+  .panel-title { font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em; margin: 0; }
   .panel-body { padding: 14px 16px; }
 
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; }
-  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
   th {
-    background: var(--surface-subtle);
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--muted);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--muted-foreground);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     white-space: nowrap;
   }
-  tr:hover td { background: var(--bg); }
+  tr:hover td { background: var(--surface); }
   tr.clickable { cursor: pointer; }
-  tfoot td { background: var(--surface-subtle); font-weight: 700; }
+  tfoot td { background: var(--surface); font-weight: 600; }
 
-  /* Badges */
+  /* Folio Pastel Badges */
   .badge {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 600;
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    border: 1px solid transparent;
     white-space: nowrap;
   }
-  .b-green { background: var(--green-soft); color: var(--green); }
-  .b-amber { background: var(--amber-soft); color: var(--amber); }
-  .b-red { background: var(--red-soft); color: var(--red); }
-  .b-blue { background: var(--blue-soft); color: var(--blue); }
-  .b-accent { background: var(--accent-soft); color: var(--accent); }
-  .b-teal { background: var(--teal-soft); color: var(--teal); }
-  .b-gray { background: var(--surface-subtle); color: var(--text-secondary); }
+  .b-green { background: var(--fl-tint-green); color: var(--fl-tint-green-ink); border-color: var(--fl-tint-green-border); }
+  .b-amber { background: var(--fl-tint-amber); color: var(--fl-tint-amber-ink); border-color: var(--fl-tint-amber-border); }
+  .b-pink { background: var(--fl-tint-pink); color: var(--fl-tint-pink-ink); border-color: var(--fl-tint-pink-border); }
+  .b-blue { background: var(--fl-tint-blue); color: var(--fl-tint-blue-ink); border-color: var(--fl-tint-blue-border); }
+  .b-gray { background: var(--muted); color: var(--muted-foreground); border-color: var(--border); }
 
   /* Subtabs */
   .subtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
@@ -402,69 +468,75 @@
     border: none;
     background: transparent;
     cursor: pointer;
-    font-weight: 600;
-    color: var(--muted);
+    font-weight: 500;
+    color: var(--muted-foreground);
     border-bottom: 2px solid transparent;
     display: inline-flex;
     align-items: center;
     gap: 6px;
   }
-  .subtab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .subtab.active { color: var(--foreground); font-weight: 600; border-bottom-color: var(--accent); }
+
+  /* Callout list */
+  .callout-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .callout-item.warn { background: var(--fl-tint-amber); border-color: var(--fl-tint-amber-border); }
+  .callout-item.danger { background: var(--fl-tint-pink); border-color: var(--fl-tint-pink-border); }
 
   /* Kanban */
-  .kanban-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  .kanban-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
   .emp-card {
-    background: var(--surface);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 14px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--fl-shadow-card);
     display: flex;
     gap: 12px;
     align-items: flex-start;
   }
   .avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    background: var(--accent);
-    color: var(--surface);
-    font-weight: 700;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    font-weight: 600;
     display: grid;
     place-items: center;
     flex-shrink: 0;
   }
   .pipeline-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: start; }
   .tasks-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: start; }
-  .k-col { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 10px; min-height: 360px; }
-  .k-col-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 12.5px; margin-bottom: 10px; }
+  .k-col { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; min-height: 360px; }
+  .k-col-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 12.5px; margin-bottom: 10px; }
   .k-card {
-    background: var(--surface);
+    background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: 8px;
     padding: 10px 12px;
     margin-bottom: 8px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--fl-shadow-card);
     cursor: pointer;
   }
   .k-card:hover { border-color: var(--accent); }
-  .k-card-title { font-weight: 700; margin-bottom: 4px; }
-  .k-card-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; margin-top: 8px; }
-
-  .alert-item {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .alert-item:last-child { border-bottom: none; }
+  .k-card-title { font-weight: 600; margin-bottom: 4px; }
+  .k-card-meta { font-size: 11.5px; color: var(--muted-foreground); display: flex; justify-content: space-between; margin-top: 8px; }
 
   .bulk-bar {
-    background: var(--teal-soft);
-    border: 1px solid var(--teal);
-    border-radius: 10px;
+    background: var(--fl-tint-blue);
+    border: 1px solid var(--fl-tint-blue-border);
+    border-radius: 8px;
     padding: 8px 14px;
     margin-bottom: 12px;
     display: none;
@@ -473,91 +545,29 @@
   }
   .bulk-bar.show { display: flex; }
 
+  /* Progress meter */
+  .meter { height: 6px; border-radius: 999px; background: var(--muted); overflow: hidden; width: 80px; display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .meter > span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+
   /* Modal & Drawer */
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.45);
-    z-index: 80;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
+  .backdrop { position: fixed; inset: 0; background: var(--backdrop); z-index: 80; display: none; align-items: center; justify-content: center; padding: 20px; }
   .backdrop.open { display: flex; }
-  .modal {
-    background: var(--surface);
-    border-radius: 12px;
-    width: 100%;
-    max-width: 560px;
-    box-shadow: var(--shadow-lg);
-    overflow: hidden;
-    max-height: 90vh;
-    display: flex;
-    flex-direction: column;
-  }
-  .modal-lg { max-width: 780px; }
-  .modal-head {
-    padding: 14px 18px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-weight: 700;
-    font-size: 15px;
-  }
+  .modal { background: var(--popover); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 540px; box-shadow: var(--fl-shadow-popover); overflow: hidden; max-height: 90vh; display: flex; flex-direction: column; }
+  .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 14.5px; }
   .modal-body { padding: 16px 18px; overflow-y: auto; }
-  .modal-foot {
-    padding: 12px 18px;
-    border-top: 1px solid var(--border);
-    background: var(--surface-subtle);
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-  }
+  .modal-foot { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface); display: flex; justify-content: flex-end; gap: 8px; }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-  .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); }
-  .form-group input, .form-group select, .form-group textarea {
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 7px 10px;
-  }
+  .form-group label { font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
+  .form-group input, .form-group select, .form-group textarea { border: 1px solid var(--input); border-radius: var(--radius); padding: 7px 10px; background: var(--background); }
 
-  .drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.35);
-    z-index: 85;
-    display: none;
-    justify-content: flex-end;
-  }
+  .drawer-backdrop { position: fixed; inset: 0; background: var(--backdrop); z-index: 85; display: none; justify-content: flex-end; }
   .drawer-backdrop.open { display: flex; }
-  .drawer {
-    width: 100%;
-    max-width: 540px;
-    background: var(--surface);
-    height: 100%;
-    box-shadow: var(--shadow-lg);
-    display: flex;
-    flex-direction: column;
-  }
-  .toast {
-    position: fixed;
-    bottom: 18px;
-    right: 18px;
-    z-index: 100;
-    background: var(--text);
-    color: var(--surface);
-    padding: 10px 16px;
-    border-radius: 8px;
-    box-shadow: var(--shadow-lg);
-    display: none;
-    font-weight: 500;
-  }
+  .drawer { width: 100%; max-width: 540px; background: var(--background); border-left: 1px solid var(--border); height: 100%; box-shadow: var(--fl-shadow-popover); display: flex; flex-direction: column; }
+  .toast { position: fixed; bottom: 18px; right: 18px; z-index: 100; background: var(--cta-dark); color: var(--cta-dark-ink); padding: 9px 15px; border-radius: 8px; box-shadow: var(--fl-shadow-popover); display: none; font-size: 12.5px; font-weight: 500; }
   .toast.show { display: block; }
   .checkbox-cell { text-align: center; }
-  .checkbox-cell input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--accent); }
+  .checkbox-cell input { width: 15px; height: 15px; cursor: pointer; accent-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -567,33 +577,35 @@
     <div class="sb-logo">IK</div>
     <div>
       <div class="sb-title">Ikigaicy ERP</div>
-      <div class="sb-sub">TikTok Global · Odoo Model</div>
+      <div class="sb-sub">TikTok Global · Folio UI</div>
     </div>
   </div>
-  <nav class="sb-nav" id="sidebarNav">
-    <div class="sb-group">Tổng quan</div>
+  <nav class="sb-nav">
+    <div class="sb-group">Báo cáo &amp; CEO (3.4)</div>
     <button class="sb-item active" data-route="dashboard">
       <span class="sb-item-left"><span data-ico="dashboard"></span>Dashboard CEO</span>
       <span class="sb-spec-pill">3.4.1</span>
     </button>
-
-    <div class="sb-group">Tài chính &amp; Dòng tiền</div>
-    <button class="sb-item" data-route="finance" id="navFinance">
-      <span class="sb-item-left"><span data-ico="wallet"></span>Thu Chi &amp; Công nợ</span>
-      <span class="sb-spec-pill">3.5.1</span>
+    <button class="sb-item" data-route="report-sales">
+      <span class="sb-item-left"><span data-ico="award"></span>Hiệu suất Sale &amp; KPI</span>
+      <span class="sb-spec-pill">3.4.1</span>
+    </button>
+    <button class="sb-item" data-route="report-spend">
+      <span class="sb-item-left"><span data-ico="chart"></span>Chi tiêu USD / VND</span>
+      <span class="sb-spec-pill">3.4.1</span>
+    </button>
+    <button class="sb-item" data-route="report-cashback">
+      <span class="sb-item-left"><span data-ico="percent"></span>Phí dịch vụ &amp; Cashback</span>
+      <span class="sb-spec-pill">3.4.1</span>
     </button>
 
-    <div class="sb-group">Kinh doanh</div>
+    <div class="sb-group">Kinh doanh (3.2)</div>
     <button class="sb-item" data-route="crm">
       <span class="sb-item-left"><span data-ico="users"></span>CRM · Pipeline</span>
       <span class="sb-spec-pill">3.2.1</span>
     </button>
-    <button class="sb-item" data-route="reports">
-      <span class="sb-item-left"><span data-ico="chart"></span>Báo cáo Chi tiêu</span>
-      <span class="sb-spec-pill">3.4.1</span>
-    </button>
 
-    <div class="sb-group">Vận hành TikTok</div>
+    <div class="sb-group">Vận hành TikTok (3.3)</div>
     <button class="sb-item" data-route="bc">
       <span class="sb-item-left"><span data-ico="building"></span>Business Center</span>
       <span class="sb-spec-pill">3.3.1</span>
@@ -603,16 +615,13 @@
       <span class="sb-spec-pill">3.3.1</span>
     </button>
 
-    <div class="sb-group" id="sbSysGroup">Hệ thống</div>
+    <div class="sb-group" id="sbSysGroup">Hệ thống (3.1)</div>
     <button class="sb-item" data-route="employees" id="navEmployees">
       <span class="sb-item-left"><span data-ico="shield"></span>Nhân sự &amp; RBAC</span>
       <span class="sb-spec-pill">3.1.2</span>
     </button>
   </nav>
   <div class="sb-foot">
-    <button class="btn btn-sm" id="openV2Preview" style="width:100%;justify-content:center;">
-      <span data-ico="sparkles"></span>Preview Đợt 2: Ví IkigaiX
-    </button>
     <a class="btn btn-sm" href="https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/65947/ERP+Ikigaicy+T+ng+quan+L+tr+nh" target="_blank" rel="noopener" style="width:100%;justify-content:center;">
       <span data-ico="external"></span>Bản đồ Spec Confluence
     </a>
@@ -626,12 +635,14 @@
       <span id="tbMainTaskTag"></span>
     </div>
     <div class="tb-right">
-      <button class="toggle-pill on" id="toggleTaskIds" title="Bật/tắt hiển thị mã Task / Spec ID trên giao diện">
-        <span data-ico="tag"></span>
-        <span>Hiện Task ID</span>
+      <button class="toggle-pill on" id="toggleTaskIds">
+        <span data-ico="tag"></span><span>Hiện Task ID</span>
+      </button>
+      <button class="toggle-pill" id="toggleTheme">
+        <span data-ico="moon"></span><span id="themeLabel">Dark</span>
       </button>
       <div class="role-box">
-        <span>Quyền xem:</span>
+        <span>Quyền:</span>
         <select id="roleSwitcher">
           <option value="ADMIN">CEO / Admin (Hoàng)</option>
           <option value="SALES">Sale A (Linh)</option>
@@ -654,19 +665,20 @@
 <script>
 (function () {
   const ICONS = {
-    dashboard: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>',
-    wallet: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>',
-    users: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-    chart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
-    building: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>',
-    target: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
-    shield: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>',
-    tag: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>',
-    sparkles: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
-    external: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
-    refresh: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
-    download: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
-    plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+    dashboard: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>',
+    award: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+    chart: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
+    percent: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>',
+    users: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    building: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/></svg>',
+    target: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+    shield: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>',
+    tag: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>',
+    moon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    external: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+    refresh: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+    download: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+    plus: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
   };
 
   document.querySelectorAll('[data-ico]').forEach(el => {
@@ -675,78 +687,32 @@
   });
 
   const TASKS_META = {
-    '3.1.2 · US-01': {
-      title: 'Quản lý nhân viên và cấp tài khoản trên web',
-      status: 'CHỜ PO DUYỆT',
-      url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/66004/3.1.2+US-01+Qu+n+l+nh+n+vi+n+v+c+p+t+i+kho+n+tr+n+web',
-      criteria: ['EMP-01: Kanban & List view nhân viên', 'EMP-02: Tạo nhân viên mới + đăng nhập ngay', 'EMP-03: Khóa tài khoản hủy phiên lập tức', 'EMP-06: Chặn Admin tự khóa chính mình']
-    },
-    '3.1.2 · US-02': {
-      title: 'Phân vai trò và phân quyền dữ liệu theo Sale/AM',
-      status: 'CHỜ PO DUYỆT',
-      url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/66023/3.1.2+US-02+Ph+n+vai+tr+v+ph+n+quy+n+d+li+u+theo+Sale+AM',
-      criteria: ['RBAC-01: Sale chỉ thấy khách & TK của mình', 'RBAC-02: Sales Lead thấy toàn team', 'RBAC-06: Chặn 403/404 khi cố truy cập ID Sale khác']
-    },
-    '3.2.1 · US-01': {
-      title: 'Quản lý hồ sơ khách hàng và phễu Pipeline',
-      status: 'CHỜ PO DUYỆT',
-      url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/327893/3.2.1+US-01+Qu+n+l+h+s+kh+ch+h+ng+v+ph+u+Pipeline',
-      criteria: ['CRM-01: Tạo khách mới vào cột New', 'CRM-02: Kéo thẻ New → Qualified → Proposition → Won', 'CRM-05: Chặn xóa cứng khách đã có chi tiêu/TK', 'CRM-06: Khóa ô sửa Service Fee % với Sale']
-    },
-    '3.3.1 · US-01': {
-      title: 'Quản lý Business Center và cấu hình đồng bộ (Reverse Billing)',
-      status: 'ĐANG CHẠY 1 PHẦN',
-      url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/131307/3.3.1+US-01+Qu+n+l+danh+s+ch+Business+Center+v+c+u+h+nh+ng+b',
-      criteria: ['BC-01: Danh sách BC & trạng thái Last Sync', 'BC-02: Bật/tắt cờ Is Reverse Billing & Need Sync', 'BC-04: Advisory lock chống chạy trùng job Sync']
-    },
-    '3.3.1 · US-02': {
-      title: 'Quản lý Ad Account, gắn khách hàng loạt & TikTok Tasks',
-      status: 'CHỜ PO DUYỆT',
-      url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/196801/3.3.1+US-02+Qu+n+l+Ad+Account+v+li+n+k+t+kh+ch+h+ng',
-      criteria: ['ACC-01: Lọc nhanh 2.000+ TK theo BC/Status/Khách', 'ACC-02: Bulk Assign gắn tối đa 100 TK/lần', 'ACC-03: Kanban TikTok Tasks 5 cột', 'ACC-05: Lưu lịch sử gán/gỡ theo thời gian']
-    },
-    '3.4.1 · US-01': {
-      title: 'Báo cáo chi tiêu Daily / Weekly / Monthly theo USD và VND',
-      status: 'CHỜ PO DUYỆT',
-      url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/131326/3.4.1+US-01+B+o+c+o+chi+ti+u+Daily+Weekly+Monthly+theo+USD+v+VND',
-      criteria: ['RPT-01: Tách bạch cột USD và VND (BR-01)', 'RPT-02: Export CSV đúng bộ lọc hiện tại', 'RPT-05: Sale chỉ tổng hợp khách của mình']
-    },
-    '3.4.1 · US-02': {
-      title: 'Dashboard CEO theo dõi chi tiêu hôm qua và hiệu suất Sale',
-      status: 'CHỜ PO DUYỆT',
-      url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/327950/3.4.1+US-02+Dashboard+CEO+theo+d+i+chi+ti+u+h+m+qua+v+hi+u+su+t+Sale',
-      criteria: ['CEO-01: Delta % hôm qua vs hôm kia + Cảnh báo tụt >30%', 'CEO-02: Soi khách Yếu (<$50) và 0đ của từng Sale', 'CEO-05: Sale không thấy bảng so sánh toàn bộ Sale khác']
-    },
-    '3.5.1 · US-01': {
-      title: 'Tổng quan Thu Chi, Lãi gộp & Công nợ theo Sale cho CEO',
-      status: 'CHỜ PO DUYỆT',
-      url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/131572/3.5.1+US-01+T+ng+quan+Thu+Chi+L+i+g+p+C+ng+n+theo+Sale+cho+CEO',
-      criteria: ['FIN-01: 5 KPI Thu / Chi / Lãi gộp / Công nợ / Tồn quỹ khách', 'FIN-02: Soi sổ cái từng khách để hỏi Sale', 'FIN-05: Phân biệt Âm quỹ thực vs Âm quỹ có bill chờ duyệt']
-    },
-    '3.5.1 · US-02': {
-      title: 'Ghi nhận, Duyệt phiếu Thu Chi & Quỹ theo Cổng thanh toán',
-      status: 'CHỜ PO DUYỆT',
-      url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/196861/3.5.1+US-02+Ghi+nh+n+Duy+t+phi+u+Thu+Chi+Theo+d+i+qu+theo+C+ng+thanh+to+n',
-      criteria: ['LED-01: Tạo phiếu Submitted tự tính Net = Gross - Phí', 'LED-02: Kế toán/Admin duyệt mới cộng quỹ', 'LED-03: Chặn trùng Tx ID (409)', 'LED-06: Bất biến sổ cái sau khi Approved']
-    },
+    '3.1.2 · US-01': { title: 'Quản lý nhân viên và cấp tài khoản trên web', status: 'CHỜ PO DUYỆT', url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/66004/3.1.2+US-01+Qu+n+l+nh+n+vi+n+v+c+p+t+i+kho+n+tr+n+web', criteria: ['EMP-01: Kanban & List view nhân viên', 'EMP-02: Tạo nhân viên mới + đăng nhập ngay', 'EMP-03: Khóa tài khoản hủy phiên lập tức'] },
+    '3.1.2 · US-02': { title: 'Phân vai trò và phân quyền dữ liệu theo Sale/AM', status: 'CHỜ PO DUYỆT', url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/66023/3.1.2+US-02+Ph+n+vai+tr+v+ph+n+quy+n+d+li+u+theo+Sale+AM', criteria: ['RBAC-01: Sale chỉ thấy khách & TK của mình', 'RBAC-02: Sales Lead thấy toàn team', 'RBAC-06: Chặn 403/404 khi cố xem ID Sale khác'] },
+    '3.2.1 · US-01': { title: 'Quản lý hồ sơ khách hàng và phễu Pipeline', status: 'CHỜ PO DUYỆT', url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/327893/3.2.1+US-01+Qu+n+l+h+s+kh+ch+h+ng+v+ph+u+Pipeline', criteria: ['CRM-01: Tạo khách mới vào cột New', 'CRM-02: Kéo thẻ New → Won', 'CRM-05: Chặn xóa cứng khách đã có chi tiêu'] },
+    '3.3.1 · US-01': { title: 'Quản lý Business Center và cấu hình đồng bộ (Reverse Billing)', status: 'ĐANG CHẠY 1 PHẦN', url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/131307/3.3.1+US-01+Qu+n+l+danh+s+ch+Business+Center+v+c+u+h+nh+ng+b', criteria: ['BC-01: Danh sách BC & Last Sync', 'BC-02: Bật/tắt cờ Is Reverse Billing & Need Sync', 'BC-04: Advisory lock chống chạy trùng'] },
+    '3.3.1 · US-02': { title: 'Quản lý Ad Account, gắn khách hàng loạt & TikTok Tasks', status: 'CHỜ PO DUYỆT', url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/196801/3.3.1+US-02+Qu+n+l+Ad+Account+v+li+n+k+t+kh+ch+h+ng', criteria: ['ACC-01: Lọc 2.000+ TK theo BC/Status/Khách', 'ACC-02: Bulk Assign gắn hàng loạt', 'ACC-03: Kanban TikTok Tasks 5 cột'] },
+    '3.4.1 · US-01': { title: 'Báo cáo chi tiêu Daily / Weekly / Monthly theo USD và VND', status: 'CHỜ PO DUYỆT', url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/131326/3.4.1+US-01+B+o+c+o+chi+ti+u+Daily+Weekly+Monthly+theo+USD+v+VND', criteria: ['RPT-01: Tách bạch USD và VND (BR-01)', 'RPT-02: Nhóm theo Khách hàng hoặc Ad Account', 'RPT-03: Export CSV đúng bộ lọc'] },
+    '3.4.1 · US-02': { title: 'Dashboard CEO theo dõi chi tiêu hôm qua & cảnh báo nóng', status: 'CHỜ PO DUYỆT', url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/327950/3.4.1+US-02+Dashboard+CEO+theo+d+i+chi+ti+u+h+m+qua+v+hi+u+su+t+Sale', criteria: ['CEO-01: Delta % hôm qua vs hôm kia', 'CEO-02: Cảnh báo khách tụt >30% / hết tiền / Punished', 'CEO-03: Biểu đồ 14 ngày gần nhất'] },
+    '3.4.1 · US-03': { title: 'Báo cáo Hiệu suất Sale, KPI & Sức khỏe Khách hàng', status: 'CHỜ PO DUYỆT', url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/327931/3.4.1+B+o+c+o+Chi+ti+u+v+Qu+n+tr+Sale+Report+Dashboard+CEO', criteria: ['KPI-01: Tiến độ KPI tháng theo từng Sale', 'KPI-02: Phân loại Ra số / Yếu (<$50) / 0đ', 'KPI-03: Soi danh sách khách yếu để nhắc Sale'] },
+    '3.4.1 · US-04': { title: 'Đối soát Phí dịch vụ & Cashback theo Khách hàng / Sale', status: 'CHỜ PO DUYỆT', url: 'https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/327931/3.4.1+B+o+c+o+Chi+ti+u+v+Qu+n+tr+Sale+Report+Dashboard+CEO', criteria: ['FEE-01: Tính Phí dịch vụ (3%/6%) từ chi tiêu thực', 'FEE-02: Trừ Cashback ra Lãi ròng dịch vụ', 'FEE-03: Đánh dấu trạng thái Chốt đối soát tháng'] },
   };
 
   function taskTag(code) {
-    return `<button type="button" class="task-tag" data-task-id="${code}" title="Bấm để xem User Story &amp; link Confluence">${ICONS.tag}<span>${code}</span></button>`;
+    return `<button type="button" class="task-tag" data-task-id="${code}" title="Bấm xem User Story &amp; Confluence">${ICONS.tag}<span>${code}</span></button>`;
   }
 
   const state = {
     route: 'dashboard',
     role: 'ADMIN',
+    theme: 'light',
     showTaskIds: true,
     empView: 'kanban',
     crmView: 'kanban',
     adTab: 'accounts',
     reportGranularity: 'daily',
+    reportGroupBy: 'customer',
     reportCurrency: 'ALL',
-    financeTab: 'debt',
-    finTypeFilter: 'ALL',
-    finStatusFilter: 'ALL',
     search: '',
     bcFilter: 'ALL',
     statusFilter: 'ALL',
@@ -754,22 +720,22 @@
     lastSync: '13/12/2026 19:15',
     employees: [
       { id: 1, name: 'Nguyễn Minh Hoàng', email: 'hoangnm@ikigaicy.vn', role: 'ADMIN', team: 'Ban Giám Đốc', status: 'active' },
-      { id: 2, name: 'Trần Nhật Linh (Sale A)', email: 'linhtn@ikigaicy.vn', role: 'SALES', team: 'Global Team 1', status: 'active' },
-      { id: 3, name: 'Phạm Quang Anh (Sale B)', email: 'anhpq@ikigaicy.vn', role: 'SALES', team: 'Global Team 1', status: 'active' },
+      { id: 2, name: 'Trần Nhật Linh (Sale A)', email: 'linhtn@ikigaicy.vn', role: 'SALES', team: 'Global Team 1', status: 'active', targetUsd: 700000 },
+      { id: 3, name: 'Phạm Quang Anh (Sale B)', email: 'anhpq@ikigaicy.vn', role: 'SALES', team: 'Global Team 1', status: 'active', targetUsd: 450000 },
       { id: 4, name: 'Lê Hải (AM Vận hành)', email: 'hail@ikigaicy.vn', role: 'AM', team: 'Vận hành TikTok', status: 'active' },
       { id: 5, name: 'Nguyễn Minh Anh', email: 'anhnm@ikigaicy.vn', role: 'ACCOUNTANT', team: 'Kế toán', status: 'active' },
-      { id: 6, name: 'Vũ Văn Doanh', email: 'doanhvv@ikigaicy.vn', role: 'SALES_LEAD', team: 'Global Team 1', status: 'active' },
+      { id: 6, name: 'Vũ Văn Doanh', email: 'doanhvv@ikigaicy.vn', role: 'SALES_LEAD', team: 'Global Team 1', status: 'active', targetUsd: 250000 },
     ],
     customers: [
-      { id: 101, name: 'TT Ads - L4 Pharma US', contact: 'David Lee (WhatsApp)', ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: 6.0, taxPct: 0.0, stage: 'WON', spendYesterdayUsd: 18420, spendPrevUsd: 15200, spendMonthVnd: 0, note: 'Khách lớn chạy conversion Mỹ, đang tăng ngân sách.' },
-      { id: 102, name: 'TT Ads - Aura Beauty', contact: 'Sarah Chen (Telegram)', ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: 6.0, taxPct: 0.0, stage: 'WON', spendYesterdayUsd: 6200, spendPrevUsd: 9800, spendMonthVnd: 0, note: 'Tụt 36.7% hôm qua do 1 TK hết số dư.' },
-      { id: 103, name: 'TT Ads - K-Shop VN', contact: 'Minh Khôi', ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: 3.0, taxPct: 8.0, stage: 'WON', spendYesterdayUsd: 0, spendPrevUsd: 45, spendMonthVnd: 185000000, note: 'Chi tiêu bằng VND; hôm qua không chạy USD.' },
-      { id: 104, name: 'TT Ads - Nova Dropship', contact: 'Alex Rivera', ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: 6.0, taxPct: 0.0, stage: 'PROPOSITION', spendYesterdayUsd: 35, spendPrevUsd: 40, spendMonthVnd: 0, note: 'Khách yếu (<$50/ngày), cần Sale push thêm camp.' },
-      { id: 105, name: 'TT Ads - Zenith App', contact: 'Kenji Sato', ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: 5.0, taxPct: 0.0, stage: 'NEW', spendYesterdayUsd: 0, spendPrevUsd: 0, spendMonthVnd: 0, note: 'Mới tiếp nhận, đang chờ gửi KYC.' },
-      { id: 106, name: 'TT Ads - Peak Fitness UK', contact: 'Emma Watson', ownerId: 3, ownerName: 'Sale B (Quang Anh)', amName: 'Lê Hải', feePct: 6.0, taxPct: 0.0, stage: 'WON', spendYesterdayUsd: 12900, spendPrevUsd: 11800, spendMonthVnd: 0, note: 'Chạy ổn định thị trường UK.' },
-      { id: 107, name: 'TT Ads - Velvet Home', contact: 'Lucas Meyer', ownerId: 3, ownerName: 'Sale B (Quang Anh)', amName: 'Lê Hải', feePct: 6.0, taxPct: 0.0, stage: 'WON', spendYesterdayUsd: 24, spendPrevUsd: 110, spendMonthVnd: 0, note: 'Tụt mạnh, cần kiểm tra TK.' },
-      { id: 108, name: 'TT Ads - Orbit Gaming', contact: 'Tom Hanks', ownerId: 3, ownerName: 'Sale B (Quang Anh)', amName: 'Lê Hải', feePct: 3.0, taxPct: 0.0, stage: 'QUALIFIED', spendYesterdayUsd: 0, spendPrevUsd: 0, spendMonthVnd: 0, note: 'Khách 0đ — chưa nạp tiền.' },
-      { id: 109, name: 'TT Ads - MegaVN Agency', contact: 'Tuấn Anh', ownerId: 6, ownerName: 'Lead (Doanh)', amName: 'Lê Hải', feePct: 3.0, taxPct: 8.0, stage: 'WON', spendYesterdayUsd: 4100, spendPrevUsd: 3900, spendMonthVnd: 320000000, note: 'Đang nâng gói từ 3% lên 6% kèm Ví.' },
+      { id: 101, name: 'TT Ads - L4 Pharma US', contact: 'David Lee (WhatsApp)', ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: 6.0, cbPct: 1.0, stage: 'WON', spendYesterdayUsd: 18420, spendPrevUsd: 15200, spendMonthUsd: 420000, spendMonthVnd: 0, settled: true, note: 'Khách lớn chạy conversion Mỹ.' },
+      { id: 102, name: 'TT Ads - Aura Beauty', contact: 'Sarah Chen (Telegram)', ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: 6.0, cbPct: 0.5, stage: 'WON', spendYesterdayUsd: 6200, spendPrevUsd: 9800, spendMonthUsd: 195000, spendMonthVnd: 0, settled: false, note: 'Tụt 36.7% hôm qua do 1 TK hết số dư.' },
+      { id: 103, name: 'TT Ads - K-Shop VN', contact: 'Minh Khôi', ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: 3.0, cbPct: 0.0, stage: 'WON', spendYesterdayUsd: 0, spendPrevUsd: 45, spendMonthUsd: 1200, spendMonthVnd: 185000000, settled: true, note: 'Chạy chính bằng VND.' },
+      { id: 104, name: 'TT Ads - Nova Dropship', contact: 'Alex Rivera', ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: 6.0, cbPct: 0.0, stage: 'PROPOSITION', spendYesterdayUsd: 35, spendPrevUsd: 40, spendMonthUsd: 980, spendMonthVnd: 0, settled: false, note: 'Khách yếu (<$50/ngày), cần Sale push.' },
+      { id: 105, name: 'TT Ads - Zenith App', contact: 'Kenji Sato', ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: 5.0, cbPct: 0.0, stage: 'NEW', spendYesterdayUsd: 0, spendPrevUsd: 0, spendMonthUsd: 0, spendMonthVnd: 0, settled: false, note: 'Chờ KYC.' },
+      { id: 106, name: 'TT Ads - Peak Fitness UK', contact: 'Emma Watson', ownerId: 3, ownerName: 'Sale B (Quang Anh)', amName: 'Lê Hải', feePct: 6.0, cbPct: 1.0, stage: 'WON', spendYesterdayUsd: 12900, spendPrevUsd: 11800, spendMonthUsd: 310000, spendMonthVnd: 0, settled: true, note: 'Ổn định thị trường UK.' },
+      { id: 107, name: 'TT Ads - Velvet Home', contact: 'Lucas Meyer', ownerId: 3, ownerName: 'Sale B (Quang Anh)', amName: 'Lê Hải', feePct: 6.0, cbPct: 0.0, stage: 'WON', spendYesterdayUsd: 24, spendPrevUsd: 110, spendMonthUsd: 4200, spendMonthVnd: 0, settled: false, note: 'Tụt mạnh, cần kiểm tra TK.' },
+      { id: 108, name: 'TT Ads - Orbit Gaming', contact: 'Tom Hanks', ownerId: 3, ownerName: 'Sale B (Quang Anh)', amName: 'Lê Hải', feePct: 3.0, cbPct: 0.0, stage: 'QUALIFIED', spendYesterdayUsd: 0, spendPrevUsd: 0, spendMonthUsd: 0, spendMonthVnd: 0, settled: false, note: 'Khách 0đ — chưa chạy.' },
+      { id: 109, name: 'TT Ads - MegaVN Agency', contact: 'Tuấn Anh', ownerId: 6, ownerName: 'Lead (Doanh)', amName: 'Lê Hải', feePct: 3.0, cbPct: 0.5, stage: 'WON', spendYesterdayUsd: 4100, spendPrevUsd: 3900, spendMonthUsd: 118000, spendMonthVnd: 320000000, settled: true, note: 'Đang nâng gói lên 6%.' },
     ],
     bcs: [
       { id: '73910283710', name: 'IKIGAI_AGENCY_US_01', type: 'Agency', parent: '—', am: 'Lê Hải', sale: 'Sale A (Linh)', isReseller: true, isAgency: true, isReverseBilling: true, needSync: true, owner: 'duchd@ikigaicy.vn', status: 'ENABLE', balance: 48200, lastSync: '19:15 13/12' },
@@ -779,16 +745,16 @@
       { id: '73910283714', name: 'OXY19_OLD_ARCHIVE', type: 'Client', parent: '—', am: 'Lê Hải', sale: 'Sale B (Quang Anh)', isReseller: false, isAgency: false, isReverseBilling: false, needSync: false, owner: 'old@ikigaicy.vn', status: 'DISABLE', balance: 0, lastSync: '01/12/2026' },
     ],
     adAccounts: [
-      { id: '72082941001', name: 'IKIGAI_L4_US_01', bc: 'IKIGAI_AGENCY_US_01', customerId: 101, currency: 'USD', totalSpend: 142500, yesterdaySpend: 11200, balance: 8400, limit: 50000, status: 'APPROVED' },
-      { id: '72082941002', name: 'IKIGAI_L4_US_02', bc: 'IKIGAI_AGENCY_US_01', customerId: 101, currency: 'USD', totalSpend: 68900, yesterdaySpend: 7220, balance: 3100, limit: 50000, status: 'APPROVED' },
-      { id: '72082941003', name: 'AURA_BEAUTY_01', bc: 'AL-NABEEL SERVICES LLC', customerId: 102, currency: 'USD', totalSpend: 51200, yesterdaySpend: 6200, balance: 0, limit: 20000, status: 'APPROVED' },
-      { id: '72082941004', name: 'AURA_BEAUTY_02', bc: 'AL-NABEEL SERVICES LLC', customerId: 102, currency: 'USD', totalSpend: 4100, yesterdaySpend: 0, balance: 150, limit: 10000, status: 'PUNISHED' },
-      { id: '72082941005', name: 'KSHOP_VN_01', bc: 'IKIGAI_VN_RESELLER', customerId: 103, currency: 'VND', totalSpend: 485000000, yesterdaySpend: 18500000, balance: 42000000, limit: 100000000, status: 'APPROVED' },
-      { id: '72082941006', name: 'NOVA_DROP_01', bc: 'IKIGAI_AGENCY_US_01', customerId: 104, currency: 'USD', totalSpend: 890, yesterdaySpend: 35, balance: 65, limit: 5000, status: 'APPROVED' },
-      { id: '72082941007', name: 'PEAK_UK_01', bc: 'AZEDA_GLOBAL_2026', customerId: 106, currency: 'USD', totalSpend: 94000, yesterdaySpend: 12900, balance: 11200, limit: 50000, status: 'APPROVED' },
-      { id: '72082941008', name: 'VELVET_HOME_01', bc: 'AZEDA_GLOBAL_2026', customerId: 107, currency: 'USD', totalSpend: 1240, yesterdaySpend: 24, balance: 0, limit: 5000, status: 'IN_REVIEW' },
-      { id: '72082941009', name: 'IKIGAI_POOL_NEW_09', bc: 'IKIGAI_AGENCY_US_01', customerId: null, currency: 'USD', totalSpend: 0, yesterdaySpend: 0, balance: 0, limit: 10000, status: 'APPROVED' },
-      { id: '72082941010', name: 'IKIGAI_POOL_NEW_10', bc: 'AZEDA_GLOBAL_2026', customerId: null, currency: 'USD', totalSpend: 0, yesterdaySpend: 0, balance: 0, limit: 10000, status: 'APPROVED' },
+      { id: '72082941001', name: 'IKIGAI_L4_US_01', bc: 'IKIGAI_AGENCY_US_01', customerId: 101, currency: 'USD', totalSpend: 142500, yesterdaySpend: 11200, balance: 8400, status: 'APPROVED' },
+      { id: '72082941002', name: 'IKIGAI_L4_US_02', bc: 'IKIGAI_AGENCY_US_01', customerId: 101, currency: 'USD', totalSpend: 68900, yesterdaySpend: 7220, balance: 3100, status: 'APPROVED' },
+      { id: '72082941003', name: 'AURA_BEAUTY_01', bc: 'AL-NABEEL SERVICES LLC', customerId: 102, currency: 'USD', totalSpend: 51200, yesterdaySpend: 6200, balance: 0, status: 'APPROVED' },
+      { id: '72082941004', name: 'AURA_BEAUTY_02', bc: 'AL-NABEEL SERVICES LLC', customerId: 102, currency: 'USD', totalSpend: 4100, yesterdaySpend: 0, balance: 150, status: 'PUNISHED' },
+      { id: '72082941005', name: 'KSHOP_VN_01', bc: 'IKIGAI_VN_RESELLER', customerId: 103, currency: 'VND', totalSpend: 485000000, yesterdaySpend: 18500000, balance: 42000000, status: 'APPROVED' },
+      { id: '72082941006', name: 'NOVA_DROP_01', bc: 'IKIGAI_AGENCY_US_01', customerId: 104, currency: 'USD', totalSpend: 890, yesterdaySpend: 35, balance: 65, status: 'APPROVED' },
+      { id: '72082941007', name: 'PEAK_UK_01', bc: 'AZEDA_GLOBAL_2026', customerId: 106, currency: 'USD', totalSpend: 94000, yesterdaySpend: 12900, balance: 11200, status: 'APPROVED' },
+      { id: '72082941008', name: 'VELVET_HOME_01', bc: 'AZEDA_GLOBAL_2026', customerId: 107, currency: 'USD', totalSpend: 1240, yesterdaySpend: 24, balance: 0, status: 'IN_REVIEW' },
+      { id: '72082941009', name: 'IKIGAI_POOL_NEW_09', bc: 'IKIGAI_AGENCY_US_01', customerId: null, currency: 'USD', totalSpend: 0, yesterdaySpend: 0, balance: 0, status: 'APPROVED' },
+      { id: '72082941010', name: 'IKIGAI_POOL_NEW_10', bc: 'AZEDA_GLOBAL_2026', customerId: null, currency: 'USD', totalSpend: 0, yesterdaySpend: 0, balance: 0, status: 'APPROVED' },
     ],
     tasks: [
       { id: 'TT-101', type: 'Link TT Ad Account Request', title: 'Gắn 2 TK mới cho L4 Pharma US', customer: 'L4 Pharma US', owner: 'Sale A (Linh)', stage: 'In Progress', priority: 'Cao' },
@@ -796,23 +762,6 @@
       { id: 'TT-103', type: 'Activate Asset Request', title: 'Mở Pixel + Spark Ads cho Nova Dropship', customer: 'Nova Dropship', owner: 'Sale A (Linh)', stage: 'Waiting Sales', priority: 'Thường' },
       { id: 'TT-104', type: 'Reverse Billing Check', title: 'Đối soát số Reverse Billing BC US_01', customer: 'Nội bộ', owner: 'Lê Hải (AM)', stage: 'Draft', priority: 'Cao' },
       { id: 'TT-105', type: 'Link TT Ad Account Request', title: 'Cấp 1 TK VND cho K-Shop VN', customer: 'K-Shop VN', owner: 'Sale A (Linh)', stage: 'Done', priority: 'Thường' },
-    ],
-    financeLedger: [
-      { id: 'FIN-201', date: '13/12 18:10', type: 'THU_NAP', customerId: 101, gateway: 'USDT (Polygon)', txId: '0x8a91...f32e', currency: 'USD', gross: 21200, fee: 1200, net: 20000, status: 'Approved', note: 'L4 nạp đợt 2 tháng 12 (phí 6%)' },
-      { id: 'FIN-202', date: '13/12 16:45', type: 'CHI_NAP_TT', customerId: 101, gateway: 'TikTok BC US_01', txId: 'TT-RECH-991', currency: 'USD', gross: 18500, fee: 0, net: 18500, status: 'Approved', note: 'Nạp vào IKIGAI_L4_US_01 & 02' },
-      { id: 'FIN-203', date: '13/12 15:20', type: 'THU_NAP', customerId: 102, gateway: 'Wire / Lead Bank', txId: 'WIRE-77210', currency: 'USD', gross: 6360, fee: 360, net: 6000, status: 'Submitted', note: 'Aura Beauty gửi bill chờ kế toán check bank' },
-      { id: 'FIN-204', date: '13/12 14:00', type: 'CHI_NAP_TT', customerId: 102, gateway: 'TikTok BC AL-NABEEL', txId: 'TT-RECH-988', currency: 'USD', gross: 6200, fee: 0, net: 6200, status: 'Approved', note: 'Ứng trước cho Aura Beauty chạy cuối tuần' },
-      { id: 'FIN-205', date: '12/12 17:30', type: 'THU_NAP', customerId: 106, gateway: 'Payoneer SG', txId: 'PAYO-44120', currency: 'USD', gross: 15900, fee: 900, net: 15000, status: 'Approved', note: 'Peak Fitness UK nạp tuần' },
-      { id: 'FIN-206', date: '12/12 11:15', type: 'CHI_CASHBACK', customerId: 101, gateway: 'USDT (TRC20)', txId: '0x3c11...88ab', currency: 'USD', gross: 450, fee: 0, net: 450, status: 'Approved', note: 'Trả cashback mốc $100k tháng 11' },
-      { id: 'FIN-207', date: '12/12 10:00', type: 'THU_NAP', customerId: 103, gateway: 'Ngân hàng VND', txId: 'VCB-881209', currency: 'VND', gross: 190550000, fee: 5550000, net: 185000000, status: 'Approved', note: 'K-Shop VN nạp chạy VND (phí 3%)' },
-      { id: 'FIN-208', date: '11/12 16:00', type: 'CHI_NAP_TT', customerId: 107, gateway: 'TikTok BC AZEDA', txId: 'TT-RECH-970', currency: 'USD', gross: 1500, fee: 0, net: 1500, status: 'Approved', note: 'Velvet Home chạy test' },
-      { id: 'FIN-209', date: '11/12 09:30', type: 'HOAN_TIEN', customerId: 104, gateway: 'USDC (Polygon)', txId: 'DRAFT-001', currency: 'USD', gross: 300, fee: 0, net: 300, status: 'Draft', note: 'Nova Dropship xin rút dư tạm' },
-    ],
-    treasury: [
-      { gateway: 'USDT (Polygon / TRC20)', currency: 'USD', totalIn: 21200, totalOut: 450, balance: 20750, pendingIn: 0 },
-      { gateway: 'Wire / ACH (Lead Bank US)', currency: 'USD', totalIn: 42000, totalOut: 31500, balance: 10500, pendingIn: 6360 },
-      { gateway: 'Payoneer SG', currency: 'USD', totalIn: 15900, totalOut: 8200, balance: 7700, pendingIn: 0 },
-      { gateway: 'Ngân hàng VND (VCB)', currency: 'VND', totalIn: 190550000, totalOut: 145000000, balance: 45550000, pendingIn: 0 },
     ]
   };
 
@@ -821,7 +770,7 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove('show'), 2500);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2400);
   }
   const fmtUsd = n => '$' + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
   const fmtVnd = n => Number(n || 0).toLocaleString('vi-VN') + ' ₫';
@@ -836,8 +785,8 @@
   function statusBadge(st) {
     const m = {
       APPROVED: ['b-green', 'Approved'], ENABLE: ['b-green', 'Enable'], active: ['b-green', 'Active'],
-      IN_REVIEW: ['b-amber', 'In Review'], PUNISHED: ['b-red', 'Punished'],
-      DISABLE: ['b-gray', 'Disable'], disabled: ['b-red', 'Đã khóa'],
+      IN_REVIEW: ['b-amber', 'In Review'], PUNISHED: ['b-pink', 'Punished'],
+      DISABLE: ['b-gray', 'Disable'], disabled: ['b-pink', 'Đã khóa'],
     };
     const [cls, lbl] = m[st] || ['b-gray', st];
     return `<span class="badge ${cls}">${lbl}</span>`;
@@ -848,18 +797,13 @@
     if (!meta) return;
     const stCls = meta.status.includes('CHẠY') ? 'b-blue' : 'b-amber';
     document.getElementById('drawerBox').innerHTML = `
-      <div class="modal-head">
-        <span>Spec Inspector · <code>${code}</code></span>
-        <button class="btn btn-sm" id="closeDrawer">Đóng</button>
-      </div>
+      <div class="modal-head"><span>Spec Inspector · <code>${code}</code></span><button class="btn btn-sm" id="closeDrawer">Đóng</button></div>
       <div class="modal-body">
         <div style="margin-bottom:10px;"><span class="badge ${stCls}">${meta.status}</span></div>
         <h3 style="margin:0 0 12px;font-size:16px;">${meta.title}</h3>
-        <div style="font-weight:700;font-size:12px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Tiêu chí nghiệm thu chính</div>
-        <ul style="padding-left:18px;margin:0 0 18px;">
-          ${meta.criteria.map(c => `<li style="margin-bottom:6px;">${c}</li>`).join('')}
-        </ul>
-        <a class="btn btn-primary" href="${meta.url}" target="_blank" rel="noopener">${ICONS.external} Mở trang User Story trên Confluence</a>
+        <div class="kpi-label" style="margin-bottom:8px;">Tiêu chí nghiệm thu chính</div>
+        <ul style="padding-left:18px;margin:0 0 18px;">${meta.criteria.map(c => `<li style="margin-bottom:6px;">${c}</li>`).join('')}</ul>
+        <a class="btn btn-primary" href="${meta.url}" target="_blank" rel="noopener">${ICONS.external} Mở trang Confluence</a>
       </div>`;
     document.getElementById('drawerBackdrop').classList.add('open');
     document.getElementById('closeDrawer').onclick = () => document.getElementById('drawerBackdrop').classList.remove('open');
@@ -873,12 +817,9 @@
 
   function syncNav() {
     const hideEmp = state.role !== 'ADMIN';
-    const hideFin = state.role === 'AM';
     document.getElementById('navEmployees').classList.toggle('hidden', hideEmp);
     document.getElementById('sbSysGroup').style.display = hideEmp ? 'none' : 'block';
-    document.getElementById('navFinance').classList.toggle('hidden', hideFin);
     if (hideEmp && state.route === 'employees') state.route = 'dashboard';
-    if (hideFin && state.route === 'finance') state.route = 'dashboard';
     document.querySelectorAll('.sb-item').forEach(b => b.classList.toggle('active', b.dataset.route === state.route));
   }
 
@@ -890,6 +831,28 @@
     render();
   }
 
+  function buildSaleGroups() {
+    const custs = scopedCustomers();
+    const groups = {};
+    custs.forEach(c => {
+      if (!groups[c.ownerName]) {
+        const emp = state.employees.find(e => e.id === c.ownerId);
+        groups[c.ownerName] = { name: c.ownerName, total: 0, active: 0, weak: 0, zero: 0, yUsd: 0, pUsd: 0, monthUsd: 0, targetUsd: emp?.targetUsd || 300000, feeEst: 0 };
+      }
+      const g = groups[c.ownerName];
+      g.total++;
+      if (c.spendYesterdayUsd >= 50) g.active++;
+      else if (c.spendYesterdayUsd > 0) g.weak++;
+      else g.zero++;
+      g.yUsd += c.spendYesterdayUsd;
+      g.pUsd += c.spendPrevUsd;
+      g.monthUsd += c.spendMonthUsd;
+      g.feeEst += c.spendYesterdayUsd * c.feePct / 100;
+    });
+    return Object.values(groups);
+  }
+
+  // 3.4 Screen 1: Dashboard CEO
   function renderDashboard() {
     const custs = scopedCustomers();
     const accs = scopedAccounts();
@@ -898,43 +861,27 @@
     const diffPct = pUsd > 0 ? (((yUsd - pUsd) / pUsd) * 100).toFixed(1) : 'N/A';
     const yVnd = accs.filter(a => a.currency === 'VND').reduce((s, a) => s + a.yesterdaySpend, 0);
     const estFeeCurrent = custs.reduce((s, c) => s + (c.spendYesterdayUsd * c.feePct / 100), 0);
-    const estFeeTarget6 = yUsd * 0.06;
 
     const alerts = [];
     custs.forEach(c => {
       if (c.spendPrevUsd >= 100 && c.spendYesterdayUsd < c.spendPrevUsd * 0.7) {
         const drop = (((c.spendYesterdayUsd - c.spendPrevUsd) / c.spendPrevUsd) * 100).toFixed(0);
-        alerts.push({ title: `${c.name} tụt ${drop}%`, desc: `${fmtUsd(c.spendPrevUsd)} → ${fmtUsd(c.spendYesterdayUsd)} (${c.ownerName})`, tag: 'Tụt chi tiêu', cls: 'b-red' });
+        alerts.push({ kind: 'danger', title: `${c.name} tụt ${drop}%`, desc: `${fmtUsd(c.spendPrevUsd)} → ${fmtUsd(c.spendYesterdayUsd)} (${c.ownerName})`, tag: 'Tụt chi tiêu', cls: 'b-pink' });
       }
     });
     accs.forEach(a => {
-      if (a.status === 'PUNISHED') alerts.push({ title: `TK ${a.name} bị Punished`, desc: `BC: ${a.bc} · Cần AM kháng cáo`, tag: 'Khóa TK', cls: 'b-red' });
-      else if (a.balance === 0 && a.customerId) alerts.push({ title: `TK ${a.name} hết số dư ($0)`, desc: `Khách: ${getCustomer(a.customerId)?.name || '—'}`, tag: 'Hết tiền', cls: 'b-amber' });
+      if (a.status === 'PUNISHED') alerts.push({ kind: 'danger', title: `TK ${a.name} bị Punished`, desc: `BC: ${a.bc} · Cần AM kháng cáo`, tag: 'Khóa TK', cls: 'b-pink' });
+      else if (a.balance === 0 && a.customerId) alerts.push({ kind: 'warn', title: `TK ${a.name} hết số dư ($0)`, desc: `Khách: ${getCustomer(a.customerId)?.name || '—'}`, tag: 'Hết tiền', cls: 'b-amber' });
     });
 
-    const saleGroups = {};
-    custs.forEach(c => {
-      if (!saleGroups[c.ownerName]) saleGroups[c.ownerName] = { name: c.ownerName, total: 0, active: 0, weak: 0, zero: 0, yUsd: 0, pUsd: 0, fee: 0 };
-      const g = saleGroups[c.ownerName];
-      g.total++;
-      if (c.spendYesterdayUsd >= 50) g.active++;
-      else if (c.spendYesterdayUsd > 0) g.weak++;
-      else g.zero++;
-      g.yUsd += c.spendYesterdayUsd;
-      g.pUsd += c.spendPrevUsd;
-      g.fee += c.spendYesterdayUsd * c.feePct / 100;
-    });
-
-    document.getElementById('tbCrumb').textContent = 'Dashboard CEO — Tổng quan vận hành';
+    const saleGroups = buildSaleGroups();
+    document.getElementById('tbCrumb').textContent = '3.4.1 · Dashboard CEO (Morning Briefing)';
     document.getElementById('tbMainTaskTag').innerHTML = taskTag('3.4.1 · US-02');
     document.getElementById('pageHeader').innerHTML = `
-      <div class="ph-left">
-        <span class="badge b-blue">Đồng bộ cuối: ${state.lastSync}</span>
-        <span class="ph-sub">Số liệu hôm qua so sánh với hôm kia · Tách bạch USD &amp; VND</span>
-      </div>
+      <div class="ph-left"><span class="badge b-blue">Đồng bộ cuối: ${state.lastSync}</span><span class="ph-sub">Hôm qua so với hôm kia · Tách USD &amp; VND</span></div>
       <div class="ph-right">
         <button class="btn" id="btnRefreshDash">${ICONS.refresh} Đồng bộ nhanh</button>
-        <button class="btn btn-primary" data-go="finance">${ICONS.wallet} Xem Thu Chi &amp; Công nợ</button>
+        <button class="btn btn-primary" data-go="report-sales">${ICONS.award} Chi tiết Hiệu suất Sale</button>
       </div>`;
 
     const bars = [26, 28, 31, 29, 33, 35, 34, 37, 36, 39, 38, 41, 40.3, 41.7];
@@ -943,85 +890,112 @@
       const h = Math.round((v / maxB) * 110);
       const x = 14 + i * 38;
       const y = 125 - h;
-      const fill = i === bars.length - 1 ? 'var(--accent)' : (i === bars.length - 2 ? 'var(--teal)' : 'var(--border-strong)');
+      const fill = i === bars.length - 1 ? 'var(--accent)' : 'var(--border-strong)';
       return `<rect x="${x}" y="${y}" width="24" height="${h}" rx="4" fill="${fill}"></rect>
-              <text x="${x + 12}" y="142" text-anchor="middle" font-size="10" fill="var(--muted)">${i + 1}/12</text>`;
+              <text x="${x + 12}" y="142" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">${i + 1}/12</text>`;
     }).join('');
 
     document.getElementById('mainView').innerHTML = `
-      <div class="kpi-grid">
-        <div class="kpi-card">
+      <div class="metric-rail">
+        <div class="metric-cell">
           <div class="kpi-top"><span class="kpi-label">Chi tiêu hôm qua (USD)</span>${taskTag('3.4.1 · US-02')}</div>
           <div class="kpi-val">${fmtUsd(yUsd)}</div>
           <div class="kpi-meta"><span class="${Number(diffPct) >= 0 ? 'up' : 'down'}">${Number(diffPct) >= 0 ? '+' : ''}${diffPct}%</span><span>vs hôm kia (${fmtUsd(pUsd)})</span></div>
         </div>
-        <div class="kpi-card">
+        <div class="metric-cell">
           <div class="kpi-top"><span class="kpi-label">Chi tiêu hôm qua (VND)</span>${taskTag('3.4.1 · US-01')}</div>
           <div class="kpi-val">${fmtVnd(yVnd)}</div>
-          <div class="kpi-meta"><span class="up">+4.8%</span><span>tách riêng khỏi USD (BR-01)</span></div>
+          <div class="kpi-meta"><span class="up">+4.8%</span><span>tách riêng USD</span></div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-top"><span class="kpi-label">Phí dịch vụ hôm qua</span>${taskTag('3.2.1 · US-01')}</div>
+        <div class="metric-cell">
+          <div class="kpi-top"><span class="kpi-label">Phí dịch vụ hôm qua</span>${taskTag('3.4.1 · US-04')}</div>
           <div class="kpi-val">${fmtUsd(estFeeCurrent)}</div>
-          <div class="kpi-meta"><span>Nếu áp 6%: <strong>${fmtUsd(estFeeTarget6)}</strong>/ngày</span></div>
+          <div class="kpi-meta"><span>Nếu áp 6%: <strong class="mono">${fmtUsd(yUsd * 0.06)}</strong>/ngày</span></div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-top"><span class="kpi-label">Cảnh báo cần xử lý</span>${taskTag('3.3.1 · US-02')}</div>
-          <div class="kpi-val" style="color:var(--red);">${alerts.length}</div>
-          <div class="kpi-meta"><span>TK hết tiền, Punished, khách tụt số</span></div>
+        <div class="metric-cell">
+          <div class="kpi-top"><span class="kpi-label">Cảnh báo nóng</span>${taskTag('3.4.1 · US-02')}</div>
+          <div class="kpi-val" style="color:var(--fl-tint-pink-ink);">${alerts.length}</div>
+          <div class="kpi-meta"><span>Tụt số, hết tiền, Punished</span></div>
         </div>
       </div>
 
       <div class="two-col">
         <div class="panel">
-          <div class="panel-head">
-            <div class="panel-title-wrap"><h3 class="panel-title">Xu hướng chi tiêu 14 ngày (nghìn USD)</h3>${taskTag('3.4.1 · US-01')}</div>
-            <span class="badge b-accent">Hôm qua: ${fmtUsd(yUsd)}</span>
-          </div>
-          <div class="panel-body">
-            <svg viewBox="0 0 560 152" width="100%" height="165">${svgBars}</svg>
-          </div>
+          <div class="panel-head"><div class="panel-title-wrap"><h3 class="panel-title">Xu hướng chi tiêu 14 ngày (nghìn USD)</h3>${taskTag('3.4.1 · US-02')}</div><span class="badge b-blue">Hôm qua: ${fmtUsd(yUsd)}</span></div>
+          <div class="panel-body"><svg viewBox="0 0 560 152" width="100%" height="165">${svgBars}</svg></div>
         </div>
         <div class="panel">
-          <div class="panel-head">
-            <div class="panel-title-wrap"><h3 class="panel-title">Cảnh báo nóng buổi sáng</h3>${taskTag('3.4.1 · US-02')}</div>
-            <span class="badge b-red">${alerts.length} mục</span>
-          </div>
-          <div class="panel-body">
-            ${alerts.map(a => `<div class="alert-item">
-              <div><div style="font-weight:700;">${a.title}</div><div style="font-size:12px;color:var(--muted);">${a.desc}</div></div>
-              <span class="badge ${a.cls}">${a.tag}</span>
-            </div>`).join('')}
-          </div>
+          <div class="panel-head"><div class="panel-title-wrap"><h3 class="panel-title">Cảnh báo cần xử lý ngay</h3>${taskTag('3.4.1 · US-02')}</div><span class="badge b-pink">${alerts.length} mục</span></div>
+          <div class="panel-body">${alerts.map(a => `<div class="callout-item ${a.kind}"><div><div style="font-weight:600;">${a.title}</div><div style="font-size:12px;color:var(--muted-foreground);">${a.desc}</div></div><span class="badge ${a.cls}">${a.tag}</span></div>`).join('')}</div>
         </div>
       </div>
 
       <div class="panel">
-        <div class="panel-head">
-          <div class="panel-title-wrap"><h3 class="panel-title">Hiệu suất Sale &amp; Sức khỏe khách hàng (Bấm vào dòng Sale để soi khách yếu / 0đ)</h3>${taskTag('3.4.1 · US-02')}</div>
-          <span class="ph-sub">Ra số ≥ $50/ngày · Yếu &lt; $50/ngày · Ngủ đông = $0</span>
-        </div>
+        <div class="panel-head"><div class="panel-title-wrap"><h3 class="panel-title">Tóm tắt theo Sale (Bấm để soi khách yếu / 0đ)</h3>${taskTag('3.4.1 · US-03')}</div><button class="btn btn-sm" data-go="report-sales">Mở bảng KPI Sale đầy đủ →</button></div>
         <div class="table-wrap"><table>
-          <thead><tr><th>Nhân viên Sale</th><th class="num">Tổng khách</th><th class="num">Ra số</th><th class="num">Khách yếu</th><th class="num">0đ</th><th class="num">Hôm qua (USD)</th><th class="num">Vs Hôm kia</th><th class="num">Phí dự kiến</th></tr></thead>
-          <tbody>${Object.values(saleGroups).map(g => {
+          <thead><tr><th>Sale phụ trách</th><th class="num">Tổng khách</th><th class="num">Ra số</th><th class="num">Yếu (&lt;$50)</th><th class="num">0đ</th><th class="num">Hôm qua (USD)</th><th class="num">Vs Hôm kia</th></tr></thead>
+          <tbody>${saleGroups.map(g => {
             const pct = g.pUsd > 0 ? (((g.yUsd - g.pUsd) / g.pUsd) * 100).toFixed(1) : '0.0';
             return `<tr class="clickable" data-sale-detail="${encodeURIComponent(g.name)}">
-              <td><strong>${g.name}</strong></td>
-              <td class="num">${g.total}</td>
+              <td><strong>${g.name}</strong></td><td class="num">${g.total}</td>
               <td class="num"><span class="badge b-green">${g.active}</span></td>
               <td class="num"><span class="badge b-amber">${g.weak}</span></td>
-              <td class="num"><span class="badge b-red">${g.zero}</span></td>
+              <td class="num"><span class="badge b-pink">${g.zero}</span></td>
               <td class="num"><strong>${fmtUsd(g.yUsd)}</strong></td>
               <td class="num"><span class="${Number(pct) >= 0 ? 'up' : 'down'}">${Number(pct) >= 0 ? '+' : ''}${pct}%</span></td>
-              <td class="num">${fmtUsd(g.fee)}</td>
             </tr>`;
           }).join('')}</tbody>
         </table></div>
       </div>`;
 
-    document.getElementById('btnRefreshDash').onclick = () => { state.lastSync = 'Vừa xong'; toast('Đã kéo số liệu mới nhất từ TikTok API'); render(); };
-    document.querySelector('[data-go="finance"]').onclick = () => setRoute('finance');
+    document.getElementById('btnRefreshDash').onclick = () => { state.lastSync = 'Vừa xong'; toast('Đã đồng bộ từ TikTok API'); render(); };
+    document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => setRoute(b.dataset.go));
     document.querySelectorAll('[data-sale-detail]').forEach(tr => tr.onclick = () => openSaleDrawer(decodeURIComponent(tr.dataset.saleDetail)));
+  }
+
+  // 3.4 Screen 2: Hiệu suất Sale & KPI
+  function renderReportSales() {
+    const saleGroups = buildSaleGroups();
+    const totMonth = saleGroups.reduce((s, g) => s + g.monthUsd, 0);
+    const totTarget = saleGroups.reduce((s, g) => s + g.targetUsd, 0);
+    const totWeak = saleGroups.reduce((s, g) => s + g.weak + g.zero, 0);
+
+    document.getElementById('tbCrumb').textContent = '3.4.1 · Hiệu suất Sale & Sức khỏe Khách hàng';
+    document.getElementById('tbMainTaskTag').innerHTML = taskTag('3.4.1 · US-03');
+    document.getElementById('pageHeader').innerHTML = `
+      <div class="ph-left"><span class="badge b-amber">Ngưỡng Ra số ≥ $50/ngày</span><span class="ph-sub">Soi khách yếu / ngủ đông để thúc KPI Sale</span></div>
+      <div class="ph-right"><button class="btn" id="btnExportSales">${ICONS.download} Export KPI Sale</button></div>`;
+
+    document.getElementById('mainView').innerHTML = `
+      <div class="metric-rail">
+        <div class="metric-cell"><div class="kpi-top"><span class="kpi-label">Lũy kế tháng (USD)</span>${taskTag('3.4.1 · US-03')}</div><div class="kpi-val">${fmtUsd(totMonth)}</div><div class="kpi-meta"><span>Mục tiêu: ${fmtUsd(totTarget)}</span></div></div>
+        <div class="metric-cell"><div class="kpi-top"><span class="kpi-label">Tỷ lệ đạt KPI tháng</span></div><div class="kpi-val">${totTarget ? Math.round((totMonth / totTarget) * 100) : 0}%</div><div class="kpi-meta"><span>Tiến độ team Global</span></div></div>
+        <div class="metric-cell"><div class="kpi-top"><span class="kpi-label">Khách Ra số</span></div><div class="kpi-val" style="color:var(--fl-tint-green-ink);">${saleGroups.reduce((s, g) => s + g.active, 0)}</div><div class="kpi-meta"><span>Đang chạy ổn định</span></div></div>
+        <div class="metric-cell"><div class="kpi-top"><span class="kpi-label">Khách Yếu / 0đ</span></div><div class="kpi-val" style="color:var(--fl-tint-pink-ink);">${totWeak}</div><div class="kpi-meta"><span>Cần nhắc Sale chăm lại</span></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title-wrap"><h3 class="panel-title">Bảng KPI chi tiết từng Sale (Bấm vào dòng để xem danh sách khách yếu &amp; 0đ)</h3>${taskTag('3.4.1 · US-03')}</div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Nhân viên Sale</th><th class="num">Tổng khách</th><th class="num">Ra số</th><th class="num">Yếu</th><th class="num">0đ</th><th class="num">Hôm qua</th><th class="num">Lũy kế tháng</th><th class="num">Mục tiêu tháng</th><th>Tiến độ KPI</th></tr></thead>
+          <tbody>${saleGroups.map(g => {
+            const kpiPct = Math.min(100, Math.round((g.monthUsd / g.targetUsd) * 100));
+            return `<tr class="clickable" data-sale-detail="${encodeURIComponent(g.name)}">
+              <td><strong>${g.name}</strong></td>
+              <td class="num">${g.total}</td>
+              <td class="num"><span class="badge b-green">${g.active}</span></td>
+              <td class="num"><span class="badge b-amber">${g.weak}</span></td>
+              <td class="num"><span class="badge b-pink">${g.zero}</span></td>
+              <td class="num"><strong>${fmtUsd(g.yUsd)}</strong></td>
+              <td class="num">${fmtUsd(g.monthUsd)}</td>
+              <td class="num">${fmtUsd(g.targetUsd)}</td>
+              <td><span class="meter"><span style="width:${kpiPct}%"></span></span><span class="mono">${kpiPct}%</span></td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table></div>
+      </div>`;
+
+    document.querySelectorAll('[data-sale-detail]').forEach(tr => tr.onclick = () => openSaleDrawer(decodeURIComponent(tr.dataset.saleDetail)));
+    document.getElementById('btnExportSales').onclick = () => toast('Đã xuất CSV bảng KPI Sale');
   }
 
   function openSaleDrawer(saleName) {
@@ -1029,252 +1003,163 @@
     document.getElementById('drawerBox').innerHTML = `
       <div class="modal-head"><span>Khách hàng của ${saleName}</span><button class="btn btn-sm" id="closeDrawer">Đóng</button></div>
       <div class="modal-body">
-        <table><thead><tr><th>Khách hàng</th><th>Sức khỏe</th><th class="num">Hôm qua</th><th class="num">Phí</th></tr></thead>
+        <p style="margin-top:0;color:var(--muted-foreground);">Ghi chú để CEO/Lead trao đổi trực tiếp với Sale về các khách yếu hoặc chưa chạy.</p>
+        <table><thead><tr><th>Khách hàng</th><th>Sức khỏe</th><th class="num">Hôm qua</th><th class="num">Tháng</th></tr></thead>
         <tbody>${list.map(c => {
-          const tag = c.spendYesterdayUsd >= 50 ? '<span class="badge b-green">Ra số</span>' : (c.spendYesterdayUsd > 0 ? '<span class="badge b-amber">Yếu</span>' : '<span class="badge b-red">0đ</span>');
-          return `<tr><td><strong>${c.name}</strong><div style="font-size:11.5px;color:var(--muted);">${c.contact}</div></td><td>${tag}</td><td class="num"><strong>${fmtUsd(c.spendYesterdayUsd)}</strong></td><td class="num">${c.feePct}%</td></tr>`;
+          const tag = c.spendYesterdayUsd >= 50 ? '<span class="badge b-green">Ra số</span>' : (c.spendYesterdayUsd > 0 ? '<span class="badge b-amber">Yếu</span>' : '<span class="badge b-pink">0đ</span>');
+          return `<tr><td><strong>${c.name}</strong><div style="font-size:11.5px;color:var(--muted-foreground);">${c.note}</div></td><td>${tag}</td><td class="num"><strong>${fmtUsd(c.spendYesterdayUsd)}</strong></td><td class="num">${fmtUsd(c.spendMonthUsd)}</td></tr>`;
         }).join('')}</tbody></table>
       </div>`;
     document.getElementById('drawerBackdrop').classList.add('open');
     document.getElementById('closeDrawer').onclick = () => document.getElementById('drawerBackdrop').classList.remove('open');
   }
 
-  function renderFinance() {
-    const custs = scopedCustomers();
-    const custIds = new Set(custs.map(c => c.id));
-    const ledgerAll = state.financeLedger.filter(x => custIds.has(x.customerId));
-    const canApprove = state.role === 'ADMIN';
+  // 3.4 Screen 3: Báo cáo Chi tiêu USD/VND
+  function renderReportSpend() {
+    const mult = state.reportGranularity === 'daily' ? 1 : (state.reportGranularity === 'weekly' ? 7 : 30);
+    document.getElementById('tbCrumb').textContent = '3.4.1 · Báo cáo Chi tiêu (USD / VND)';
+    document.getElementById('tbMainTaskTag').innerHTML = taskTag('3.4.1 · US-01');
 
-    const thuUsd = ledgerAll.filter(x => x.currency === 'USD' && x.type === 'THU_NAP' && x.status === 'Approved').reduce((s, x) => s + x.gross, 0);
-    const thuVnd = ledgerAll.filter(x => x.currency === 'VND' && x.type === 'THU_NAP' && x.status === 'Approved').reduce((s, x) => s + x.gross, 0);
-    const chiUsd = ledgerAll.filter(x => x.currency === 'USD' && x.type !== 'THU_NAP' && x.status === 'Approved').reduce((s, x) => s + x.gross, 0);
-    const chiVnd = ledgerAll.filter(x => x.currency === 'VND' && x.type !== 'THU_NAP' && x.status === 'Approved').reduce((s, x) => s + x.gross, 0);
-    const feeUsd = ledgerAll.filter(x => x.currency === 'USD' && x.type === 'THU_NAP' && x.status === 'Approved').reduce((s, x) => s + x.fee, 0);
-    const cbUsd = ledgerAll.filter(x => x.currency === 'USD' && x.type === 'CHI_CASHBACK' && x.status === 'Approved').reduce((s, x) => s + x.gross, 0);
-    const grossProfitUsd = feeUsd - cbUsd;
-
-    const debtRows = custs.filter(c => c.spendYesterdayUsd > 0 || ledgerAll.some(l => l.customerId === c.id)).map(c => {
-      const cLedger = ledgerAll.filter(l => l.customerId === c.id);
-      const approvedNetUsd = cLedger.filter(l => l.currency === 'USD' && l.type === 'THU_NAP' && l.status === 'Approved').reduce((s, l) => s + l.net, 0);
-      const pendingUsd = cLedger.filter(l => l.currency === 'USD' && l.type === 'THU_NAP' && l.status === 'Submitted').reduce((s, l) => s + l.net, 0);
-      const chiTtUsd = cLedger.filter(l => l.currency === 'USD' && l.type === 'CHI_NAP_TT' && l.status === 'Approved').reduce((s, l) => s + l.gross, 0);
-      const cFee = cLedger.filter(l => l.currency === 'USD' && l.type === 'THU_NAP' && l.status === 'Approved').reduce((s, l) => s + l.fee, 0);
-      const cCb = cLedger.filter(l => l.currency === 'USD' && l.type === 'CHI_CASHBACK' && l.status === 'Approved').reduce((s, l) => s + l.gross, 0);
-      const balance = approvedNetUsd - chiTtUsd;
-      let statusHtml = '<span class="badge b-green">Ổn định</span>';
-      if (balance < 0 && pendingUsd > 0) statusHtml = '<span class="badge b-amber">Âm quỹ · Có bill chờ duyệt</span>';
-      else if (balance < 0) statusHtml = '<span class="badge b-red">Nợ quá hạn · Dí Sale</span>';
-      else if (pendingUsd > 0) statusHtml = '<span class="badge b-blue">Có bill chờ duyệt</span>';
-      return { c, approvedNetUsd, pendingUsd, chiTtUsd, balance, profit: cFee - cCb, statusHtml };
-    });
-
-    const totalDebtUsd = debtRows.filter(r => r.balance < 0).reduce((s, r) => s + Math.abs(r.balance), 0);
-    const totalHoldUsd = debtRows.filter(r => r.balance > 0).reduce((s, r) => s + r.balance, 0);
-
-    document.getElementById('tbCrumb').textContent = 'Thu Chi, Công nợ & Đối soát dòng tiền';
-    document.getElementById('tbMainTaskTag').innerHTML = taskTag('3.5.1 · US-01');
-    document.getElementById('pageHeader').innerHTML = `
-      <div class="ph-left">
-        <span class="badge b-accent">${state.role === 'SALES' ? 'Phạm vi: Khách của Sale A' : 'Phạm vi: Toàn công ty'}</span>
-        <span class="ph-sub">Tách bạch tiền khách gửi &amp; lãi gộp thực · Chống trùng Tx ID</span>
-      </div>
-      <div class="ph-right">
-        <input class="search-input" id="searchBox" placeholder="Tìm khách hàng, mã giao dịch..." value="${state.search}" />
-        <button class="btn btn-primary" id="btnNewFin">${ICONS.plus} Ghi nhận Thu / Chi</button>
-        ${taskTag('3.5.1 · US-02')}
-      </div>`;
-
-    let body = `
-      <div class="kpi-grid kpi-grid-5">
-        <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Tổng THU (Duyệt)</span>${taskTag('3.5.1 · US-01')}</div><div class="kpi-val">${fmtUsd(thuUsd)}</div><div class="kpi-meta"><span>VND: <strong>${fmtVnd(thuVnd)}</strong></span></div></div>
-        <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Tổng CHI (Nạp TT + CB)</span></div><div class="kpi-val">${fmtUsd(chiUsd)}</div><div class="kpi-meta"><span>VND: <strong>${fmtVnd(chiVnd)}</strong></span></div></div>
-        <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Lãi gộp thực tế</span></div><div class="kpi-val" style="color:var(--green);">${fmtUsd(grossProfitUsd)}</div><div class="kpi-meta"><span>Phí ${fmtUsd(feeUsd)} − CB ${fmtUsd(cbUsd)}</span></div></div>
-        <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Công nợ phải thu</span></div><div class="kpi-val" style="color:var(--red);">${fmtUsd(totalDebtUsd)}</div><div class="kpi-meta"><span>Khách âm quỹ · Cần dí Sale</span></div></div>
-        <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Tiền khách gửi</span></div><div class="kpi-val" style="color:var(--teal);">${fmtUsd(totalHoldUsd)}</div><div class="kpi-meta"><span>Tồn quỹ khách chưa tiêu</span></div></div>
-      </div>
-
-      <div class="subtabs">
-        <button class="subtab ${state.financeTab === 'debt' ? 'active' : ''}" data-ft="debt">1. Đối soát Công nợ &amp; Lãi theo Sale ${taskTag('3.5.1 · US-01')}</button>
-        <button class="subtab ${state.financeTab === 'ledger' ? 'active' : ''}" data-ft="ledger">2. Sổ Thu – Chi chi tiết (${ledgerAll.length}) ${taskTag('3.5.1 · US-02')}</button>
-        ${canApprove ? `<button class="subtab ${state.financeTab === 'treasury' ? 'active' : ''}" data-ft="treasury">3. Quỹ theo Cổng thanh toán ${taskTag('3.5.1 · US-02')}</button>` : ''}
-      </div>`;
-
-    const q = state.search.toLowerCase();
-    if (state.financeTab === 'debt') {
-      const rows = debtRows.filter(r => !q || r.c.name.toLowerCase().includes(q) || r.c.ownerName.toLowerCase().includes(q));
-      body += `<div class="panel">
-        <div class="panel-head"><div class="panel-title-wrap"><h3 class="panel-title">Công nợ &amp; Lãi thực theo Khách hàng (Bấm "Soi sổ cái" để hỏi Sale)</h3>${taskTag('3.5.1 · US-01')}</div></div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Khách hàng</th><th>Sale</th><th class="num">Thu (Net USD)</th><th class="num">Chờ duyệt</th><th class="num">Đã nạp TikTok</th><th class="num">Công nợ / Tồn quỹ</th><th class="num">Lãi thực</th><th>Tình trạng</th><th>Thao tác</th></tr></thead>
-          <tbody>${rows.map(r => `<tr>
-            <td><strong>${r.c.name}</strong></td><td>${r.c.ownerName}</td>
-            <td class="num">${fmtUsd(r.approvedNetUsd)}</td>
-            <td class="num">${r.pendingUsd > 0 ? `<span class="badge b-blue">${fmtUsd(r.pendingUsd)}</span>` : '—'}</td>
-            <td class="num">${fmtUsd(r.chiTtUsd)}</td>
-            <td class="num"><strong style="color:${r.balance < 0 ? 'var(--red)' : 'var(--green)'};">${r.balance < 0 ? '-' + fmtUsd(Math.abs(r.balance)) : '+' + fmtUsd(r.balance)}</strong></td>
-            <td class="num"><strong>${fmtUsd(r.profit)}</strong></td>
-            <td>${r.statusHtml}</td>
-            <td><button class="btn btn-sm" data-fin-cust="${r.c.id}">Soi sổ cái</button></td>
-          </tr>`).join('')}</tbody>
-        </table></div>
-      </div>`;
-    } else if (state.financeTab === 'ledger') {
-      const typeMap = { THU_NAP: ['b-green', 'Thu nạp'], CHI_NAP_TT: ['b-accent', 'Chi nạp TikTok'], CHI_CASHBACK: ['b-amber', 'Chi Cashback'], HOAN_TIEN: ['b-gray', 'Hoàn tiền'] };
-      const fList = ledgerAll.filter(x => {
-        if (state.finTypeFilter !== 'ALL' && x.type !== state.finTypeFilter) return false;
-        if (state.finStatusFilter !== 'ALL' && x.status !== state.finStatusFilter) return false;
-        const c = getCustomer(x.customerId);
-        return !q || x.id.toLowerCase().includes(q) || x.txId.toLowerCase().includes(q) || (c && c.name.toLowerCase().includes(q));
-      });
-      body += `<div style="display:flex;gap:8px;margin-bottom:12px;">
-        <select class="filter-select" id="finTypeSel"><option value="ALL">Mọi loại phiếu</option><option value="THU_NAP" ${state.finTypeFilter === 'THU_NAP' ? 'selected' : ''}>Thu nạp</option><option value="CHI_NAP_TT" ${state.finTypeFilter === 'CHI_NAP_TT' ? 'selected' : ''}>Chi nạp TikTok</option><option value="CHI_CASHBACK" ${state.finTypeFilter === 'CHI_CASHBACK' ? 'selected' : ''}>Chi Cashback</option><option value="HOAN_TIEN" ${state.finTypeFilter === 'HOAN_TIEN' ? 'selected' : ''}>Hoàn tiền</option></select>
-        <select class="filter-select" id="finStSel"><option value="ALL">Mọi trạng thái</option><option value="Approved" ${state.finStatusFilter === 'Approved' ? 'selected' : ''}>Approved</option><option value="Submitted" ${state.finStatusFilter === 'Submitted' ? 'selected' : ''}>Submitted</option><option value="Draft" ${state.finStatusFilter === 'Draft' ? 'selected' : ''}>Draft</option></select>
-      </div>
-      <div class="panel"><div class="table-wrap"><table>
-        <thead><tr><th>Mã</th><th>Ngày</th><th>Loại</th><th>Khách hàng</th><th>Cổng / BC</th><th>Tx ID</th><th class="num">Gross</th><th class="num">Phí</th><th class="num">Net</th><th>Trạng thái</th><th>Duyệt</th></tr></thead>
-        <tbody>${fList.map(x => {
-          const c = getCustomer(x.customerId);
-          const [tc, tl] = typeMap[x.type] || ['b-gray', x.type];
-          const sc = x.status === 'Approved' ? 'b-green' : (x.status === 'Submitted' ? 'b-blue' : 'b-gray');
-          const m = v => x.currency === 'VND' ? fmtVnd(v) : fmtUsd(v);
-          return `<tr>
-            <td><code>${x.id}</code></td><td>${x.date}</td><td><span class="badge ${tc}">${tl}</span></td>
-            <td><strong>${c ? c.name : '—'}</strong></td><td>${x.gateway}</td><td><code>${x.txId}</code></td>
-            <td class="num">${m(x.gross)}</td><td class="num">${m(x.fee)}</td><td class="num"><strong>${m(x.net)}</strong></td>
-            <td><span class="badge ${sc}">${x.status}</span></td>
-            <td>${canApprove && x.status === 'Submitted' ? `<button class="btn btn-teal btn-sm" data-approve-fin="${x.id}">Duyệt</button>` : '—'}</td>
-          </tr>`;
-        }).join('')}</tbody>
-      </table></div></div>`;
-    } else if (state.financeTab === 'treasury' && canApprove) {
-      body += `<div class="panel">
-        <div class="panel-head"><div class="panel-title-wrap"><h3 class="panel-title">Tồn quỹ theo từng Cổng thanh toán</h3>${taskTag('3.5.1 · US-02')}</div></div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Cổng thanh toán</th><th>Tiền tệ</th><th class="num">Tổng Thu</th><th class="num">Tổng Chi</th><th class="num">Tồn quỹ hiện tại</th><th class="num">Chờ duyệt</th></tr></thead>
-          <tbody>${state.treasury.map(t => {
-            const m = v => t.currency === 'VND' ? fmtVnd(v) : fmtUsd(v);
-            return `<tr><td><strong>${t.gateway}</strong></td><td>${t.currency}</td><td class="num">${m(t.totalIn)}</td><td class="num">${m(t.totalOut)}</td><td class="num"><strong style="color:var(--teal);">${m(t.balance)}</strong></td><td class="num">${t.pendingIn > 0 ? `<span class="badge b-blue">${m(t.pendingIn)}</span>` : '—'}</td></tr>`;
-          }).join('')}</tbody>
-        </table></div>
-      </div>`;
+    let tableHtml = '';
+    let totUsd = 0;
+    let totVnd = 0;
+    if (state.reportGroupBy === 'customer') {
+      const rows = scopedCustomers().map(c => {
+        const usd = c.spendYesterdayUsd * mult;
+        const vnd = c.spendMonthVnd ? Math.round((c.spendMonthVnd / 30) * mult) : 0;
+        return { c, usd, vnd };
+      }).filter(r => state.reportCurrency === 'ALL' ? true : (state.reportCurrency === 'USD' ? (r.usd > 0 || r.vnd === 0) : r.vnd > 0));
+      totUsd = rows.reduce((s, r) => s + r.usd, 0);
+      totVnd = rows.reduce((s, r) => s + r.vnd, 0);
+      tableHtml = `<table>
+        <thead><tr><th>Khách hàng</th><th>Sale phụ trách</th><th class="num">Service Fee %</th><th class="num">Chi tiêu (USD)</th><th class="num">Chi tiêu (VND)</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><td><strong>${r.c.name}</strong></td><td>${r.c.ownerName}</td><td class="num">${r.c.feePct}%</td><td class="num"><strong>${fmtUsd(r.usd)}</strong></td><td class="num"><strong>${fmtVnd(r.vnd)}</strong></td></tr>`).join('')}</tbody>
+        <tfoot><tr><td colspan="3">TỔNG CỘNG</td><td class="num">${fmtUsd(totUsd)}</td><td class="num">${fmtVnd(totVnd)}</td></tr></tfoot>
+      </table>`;
+    } else {
+      const rows = scopedAccounts().map(a => {
+        const val = a.yesterdaySpend * mult;
+        return { a, cust: getCustomer(a.customerId), usd: a.currency === 'USD' ? val : 0, vnd: a.currency === 'VND' ? val : 0 };
+      }).filter(r => state.reportCurrency === 'ALL' ? true : (state.reportCurrency === 'USD' ? r.a.currency === 'USD' : r.a.currency === 'VND'));
+      totUsd = rows.reduce((s, r) => s + r.usd, 0);
+      totVnd = rows.reduce((s, r) => s + r.vnd, 0);
+      tableHtml = `<table>
+        <thead><tr><th>Ad Account</th><th>Business Center</th><th>Khách hàng</th><th>Status</th><th class="num">Chi tiêu (USD)</th><th class="num">Chi tiêu (VND)</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><td><strong>${r.a.name}</strong><div class="mono" style="font-size:11px;color:var(--muted-foreground);">${r.a.id}</div></td><td>${r.a.bc}</td><td>${r.cust ? r.cust.name : '—'}</td><td>${statusBadge(r.a.status)}</td><td class="num"><strong>${fmtUsd(r.usd)}</strong></td><td class="num"><strong>${fmtVnd(r.vnd)}</strong></td></tr>`).join('')}</tbody>
+        <tfoot><tr><td colspan="4">TỔNG CỘNG</td><td class="num">${fmtUsd(totUsd)}</td><td class="num">${fmtVnd(totVnd)}</td></tr></tfoot>
+      </table>`;
     }
 
-    document.getElementById('mainView').innerHTML = body;
-    bindSearch();
-    document.getElementById('btnNewFin').onclick = openNewFinModal;
-    document.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => { state.financeTab = b.dataset.ft; render(); });
-    document.querySelectorAll('[data-fin-cust]').forEach(b => b.onclick = () => openCustomerFinDrawer(Number(b.dataset.finCust)));
-    const ftSel = document.getElementById('finTypeSel');
-    if (ftSel) ftSel.onchange = e => { state.finTypeFilter = e.target.value; render(); };
-    const fsSel = document.getElementById('finStSel');
-    if (fsSel) fsSel.onchange = e => { state.finStatusFilter = e.target.value; render(); };
-    document.querySelectorAll('[data-approve-fin]').forEach(b => b.onclick = () => {
-      const it = state.financeLedger.find(x => x.id === b.dataset.approveFin);
-      if (it) { it.status = 'Approved'; toast(`Đã duyệt ${it.id}`); render(); }
-    });
-  }
-
-  function openCustomerFinDrawer(cid) {
-    const c = getCustomer(cid);
-    const items = state.financeLedger.filter(x => x.customerId === cid);
-    document.getElementById('drawerBox').innerHTML = `
-      <div class="modal-head"><span>Sổ cái Thu Chi — ${c.name}</span><button class="btn btn-sm" id="closeDrawer">Đóng</button></div>
-      <div class="modal-body">
-        <p style="margin-top:0;color:var(--muted);">Sale: <strong>${c.ownerName}</strong> · Phí hợp đồng: <strong>${c.feePct}%</strong></p>
-        <table><thead><tr><th>Mã / Ngày</th><th>Loại</th><th>Tx ID</th><th class="num">Net</th><th>Trạng thái</th></tr></thead>
-        <tbody>${items.map(x => `<tr><td><strong>${x.id}</strong><div style="font-size:11px;color:var(--muted);">${x.date}</div></td><td>${x.type}</td><td><code>${x.txId}</code></td><td class="num"><strong>${x.currency === 'VND' ? fmtVnd(x.net) : fmtUsd(x.net)}</strong></td><td>${x.status}</td></tr>`).join('')}</tbody></table>
-      </div>`;
-    document.getElementById('drawerBackdrop').classList.add('open');
-    document.getElementById('closeDrawer').onclick = () => document.getElementById('drawerBackdrop').classList.remove('open');
-  }
-
-  function openNewFinModal() {
-    document.getElementById('modalBox').innerHTML = `
-      <div class="modal-head"><span>Ghi nhận phiếu Thu / Chi mới</span><button class="btn btn-sm" id="closeModal">Đóng</button></div>
-      <div class="modal-body">
-        <div class="form-grid">
-          <div class="form-group"><label>Loại phiếu *</label><select id="fType"><option value="THU_NAP">Thu nạp từ khách</option><option value="CHI_NAP_TT">Chi nạp vào TikTok BC</option><option value="CHI_CASHBACK">Chi trả Cashback</option><option value="HOAN_TIEN">Hoàn tiền khách</option></select></div>
-          <div class="form-group"><label>Khách hàng *</label><select id="fCust">${scopedCustomers().map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</select></div>
-          <div class="form-group"><label>Cổng thanh toán / BC *</label><input id="fGw" value="USDT (Polygon)" /></div>
-          <div class="form-group"><label>Mã giao dịch (Tx ID) *</label><input id="fTx" placeholder="VD: 0x99ab...12cd" /></div>
-          <div class="form-group"><label>Số tiền Gross (USD) *</label><input id="fGross" type="number" value="1060" /></div>
-          <div class="form-group"><label>Phí dịch vụ (USD)</label><input id="fFee" type="number" value="60" /></div>
+    document.getElementById('pageHeader').innerHTML = `
+      <div class="ph-left"><span class="badge b-blue">Tổng USD: ${fmtUsd(totUsd)} · VND: ${fmtVnd(totVnd)}</span></div>
+      <div class="ph-right">
+        <div class="view-switch">
+          <button class="${state.reportGroupBy === 'customer' ? 'active' : ''}" data-rgb="customer">Theo Khách hàng</button>
+          <button class="${state.reportGroupBy === 'account' ? 'active' : ''}" data-rgb="account">Theo Ad Account</button>
         </div>
-        <div class="form-group"><label>Ghi chú</label><input id="fNote" placeholder="Nội dung đối soát..." /></div>
+        <div class="view-switch">
+          <button class="${state.reportGranularity === 'daily' ? 'active' : ''}" data-rg="daily">Daily</button>
+          <button class="${state.reportGranularity === 'weekly' ? 'active' : ''}" data-rg="weekly">Weekly</button>
+          <button class="${state.reportGranularity === 'monthly' ? 'active' : ''}" data-rg="monthly">Monthly</button>
+        </div>
+        <select class="filter-select" id="repCurr"><option value="ALL" ${state.reportCurrency === 'ALL' ? 'selected' : ''}>Tách USD &amp; VND</option><option value="USD" ${state.reportCurrency === 'USD' ? 'selected' : ''}>Chỉ USD</option><option value="VND" ${state.reportCurrency === 'VND' ? 'selected' : ''}>Chỉ VND</option></select>
+        <button class="btn btn-dark" id="btnExportCsv">${ICONS.download} Export CSV</button>
+      </div>`;
+
+    document.getElementById('mainView').innerHTML = `
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title-wrap"><h3 class="panel-title">Báo cáo chi tiêu (${state.reportGranularity.toUpperCase()} · ${state.reportGroupBy === 'customer' ? 'Khách hàng' : 'Ad Account'})</h3>${taskTag('3.4.1 · US-01')}</div></div>
+        <div class="table-wrap">${tableHtml}</div>
+      </div>`;
+
+    document.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { state.reportGranularity = b.dataset.rg; render(); });
+    document.querySelectorAll('[data-rgb]').forEach(b => b.onclick = () => { state.reportGroupBy = b.dataset.rgb; render(); });
+    document.getElementById('repCurr').onchange = e => { state.reportCurrency = e.target.value; render(); };
+    document.getElementById('btnExportCsv').onclick = () => toast(`Đã xuất file CSV (${state.reportGranularity})`);
+  }
+
+  // 3.4 Screen 4: Đối soát Phí dịch vụ & Cashback
+  function renderReportCashback() {
+    const custs = scopedCustomers().filter(c => c.spendMonthUsd > 0 || c.spendMonthVnd > 0);
+    const rows = custs.map(c => {
+      const feeUsd = c.spendMonthUsd * c.feePct / 100;
+      const cbUsd = c.spendMonthUsd * c.cbPct / 100;
+      const netUsd = feeUsd - cbUsd;
+      const feeVnd = c.spendMonthVnd * c.feePct / 100;
+      return { c, feeUsd, cbUsd, netUsd, feeVnd };
+    });
+    const totSpendUsd = rows.reduce((s, r) => s + r.c.spendMonthUsd, 0);
+    const totFeeUsd = rows.reduce((s, r) => s + r.feeUsd, 0);
+    const totCbUsd = rows.reduce((s, r) => s + r.cbUsd, 0);
+    const totNetUsd = rows.reduce((s, r) => s + r.netUsd, 0);
+
+    document.getElementById('tbCrumb').textContent = '3.4.1 · Đối soát Phí dịch vụ & Cashback';
+    document.getElementById('tbMainTaskTag').innerHTML = taskTag('3.4.1 · US-04');
+    document.getElementById('pageHeader').innerHTML = `
+      <div class="ph-left"><span class="badge b-green">Kỳ đối soát: Tháng 12/2026</span><span class="ph-sub">Lãi ròng dịch vụ = Phí thu (3%–6%) − Cashback</span></div>
+      <div class="ph-right"><button class="btn btn-dark" id="btnExportCb">${ICONS.download} Export Đối soát</button></div>`;
+
+    document.getElementById('mainView').innerHTML = `
+      <div class="metric-rail">
+        <div class="metric-cell"><div class="kpi-top"><span class="kpi-label">Chi tiêu tháng (USD)</span>${taskTag('3.4.1 · US-04')}</div><div class="kpi-val">${fmtUsd(totSpendUsd)}</div><div class="kpi-meta"><span>Cơ sở tính phí &amp; cashback</span></div></div>
+        <div class="metric-cell"><div class="kpi-top"><span class="kpi-label">Phí dịch vụ (Gross)</span></div><div class="kpi-val">${fmtUsd(totFeeUsd)}</div><div class="kpi-meta"><span>Theo % hợp đồng từng khách</span></div></div>
+        <div class="metric-cell"><div class="kpi-top"><span class="kpi-label">Cashback phải trả</span></div><div class="kpi-val" style="color:var(--fl-tint-amber-ink);">${fmtUsd(totCbUsd)}</div><div class="kpi-meta"><span>Chiết khấu theo ngưỡng</span></div></div>
+        <div class="metric-cell"><div class="kpi-top"><span class="kpi-label">Lãi ròng dịch vụ</span></div><div class="kpi-val" style="color:var(--fl-tint-green-ink);">${fmtUsd(totNetUsd)}</div><div class="kpi-meta"><span>Phí thu − Cashback</span></div></div>
       </div>
-      <div class="modal-foot"><button class="btn" id="cancelModal">Hủy</button><button class="btn btn-primary" id="saveFin">Tạo phiếu (Submitted)</button></div>`;
-    document.getElementById('modalBackdrop').classList.add('open');
-    document.getElementById('closeModal').onclick = document.getElementById('cancelModal').onclick = closeModal;
-    document.getElementById('saveFin').onclick = () => {
-      const tx = document.getElementById('fTx').value.trim();
-      const gross = Number(document.getElementById('fGross').value) || 0;
-      const fee = Number(document.getElementById('fFee').value) || 0;
-      if (!tx || gross <= 0) { toast('Nhập Tx ID và số tiền > 0'); return; }
-      if (state.financeLedger.some(x => x.txId === tx)) { toast('Lỗi 409: Trùng Tx ID!'); return; }
-      state.financeLedger.unshift({
-        id: 'FIN-' + Math.floor(210 + Math.random() * 700), date: 'Vừa tạo',
-        type: document.getElementById('fType').value, customerId: Number(document.getElementById('fCust').value),
-        gateway: document.getElementById('fGw').value.trim(), txId: tx, currency: 'USD',
-        gross, fee, net: gross - fee, status: 'Submitted', note: document.getElementById('fNote').value.trim()
-      });
-      state.financeTab = 'ledger';
-      closeModal();
-      toast('Đã tạo phiếu chờ Kế toán duyệt');
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title-wrap"><h3 class="panel-title">Bảng đối soát Phí &amp; Cashback theo Khách hàng</h3>${taskTag('3.4.1 · US-04')}</div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Khách hàng</th><th>Sale</th><th class="num">Chi tiêu tháng (USD)</th><th class="num">Fee %</th><th class="num">Phí thu (USD)</th><th class="num">CB %</th><th class="num">Cashback (USD)</th><th class="num">Lãi ròng (USD)</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+          <tbody>${rows.map(r => `<tr>
+            <td><strong>${r.c.name}</strong></td><td>${r.c.ownerName}</td>
+            <td class="num">${fmtUsd(r.c.spendMonthUsd)}</td>
+            <td class="num">${r.c.feePct}%</td>
+            <td class="num">${fmtUsd(r.feeUsd)}</td>
+            <td class="num">${r.c.cbPct}%</td>
+            <td class="num">${fmtUsd(r.cbUsd)}</td>
+            <td class="num"><strong>${fmtUsd(r.netUsd)}</strong></td>
+            <td>${r.c.settled ? '<span class="badge b-green">Đã chốt</span>' : '<span class="badge b-amber">Chờ đối soát</span>'}</td>
+            <td><button class="btn btn-sm" data-toggle-settle="${r.c.id}">${r.c.settled ? 'Mở lại' : 'Chốt'}</button></td>
+          </tr>`).join('')}</tbody>
+          <tfoot><tr><td colspan="2">TỔNG CỘNG</td><td class="num">${fmtUsd(totSpendUsd)}</td><td></td><td class="num">${fmtUsd(totFeeUsd)}</td><td></td><td class="num">${fmtUsd(totCbUsd)}</td><td class="num">${fmtUsd(totNetUsd)}</td><td colspan="2"></td></tr></tfoot>
+        </table></div>
+      </div>`;
+
+    document.querySelectorAll('[data-toggle-settle]').forEach(b => b.onclick = () => {
+      const c = getCustomer(Number(b.dataset.toggleSettle));
+      c.settled = !c.settled;
+      toast(`Đã cập nhật đối soát ${c.name}`);
       render();
-    };
+    });
+    document.getElementById('btnExportCb').onclick = () => toast('Đã xuất CSV đối soát Phí & Cashback');
   }
 
   function renderEmployees() {
     const q = state.search.toLowerCase();
     const list = state.employees.filter(e => !q || e.name.toLowerCase().includes(q) || e.email.toLowerCase().includes(q));
-    document.getElementById('tbCrumb').textContent = 'Employees — Nhân sự & Phân quyền';
+    document.getElementById('tbCrumb').textContent = '3.1.2 · Nhân sự & Phân quyền (Employees)';
     document.getElementById('tbMainTaskTag').innerHTML = taskTag('3.1.2 · US-01');
     document.getElementById('pageHeader').innerHTML = `
-      <div class="ph-left"><span class="badge b-accent">${list.length} nhân sự</span>${taskTag('3.1.2 · US-02')}</div>
+      <div class="ph-left"><span class="badge b-gray">${list.length} nhân sự</span>${taskTag('3.1.2 · US-02')}</div>
       <div class="ph-right">
         <input class="search-input" id="searchBox" placeholder="Tìm tên hoặc email..." value="${state.search}" />
-        <div class="view-switch">
-          <button class="${state.empView === 'kanban' ? 'active' : ''}" data-ev="kanban">Kanban</button>
-          <button class="${state.empView === 'list' ? 'active' : ''}" data-ev="list">List</button>
-        </div>
+        <div class="view-switch"><button class="${state.empView === 'kanban' ? 'active' : ''}" data-ev="kanban">Kanban</button><button class="${state.empView === 'list' ? 'active' : ''}" data-ev="list">List</button></div>
         <button class="btn btn-primary" id="btnNewEmp">${ICONS.plus} Tạo nhân viên</button>
       </div>`;
-
     document.getElementById('mainView').innerHTML = state.empView === 'kanban'
-      ? `<div class="kanban-grid">${list.map(e => `<div class="emp-card">
-          <div class="avatar">${e.name.split(' ').slice(-1)[0][0]}</div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-weight:700;">${e.name}</div>
-            <div style="font-size:12px;color:var(--muted);">${e.email}</div>
-            <div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;">
-              <span class="badge b-blue">${e.role}</span><span class="badge b-gray">${e.team}</span>${statusBadge(e.status)}
-            </div>
-            <div style="margin-top:10px;"><button class="btn btn-sm" data-toggle-emp="${e.id}">${e.status === 'active' ? 'Khóa' : 'Mở khóa'}</button></div>
-          </div></div>`).join('')}</div>`
-      : `<div class="panel"><div class="table-wrap"><table>
-          <thead><tr><th>Họ tên</th><th>Email</th><th>Team</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
-          <tbody>${list.map(e => `<tr><td><strong>${e.name}</strong></td><td>${e.email}</td><td>${e.team}</td><td><span class="badge b-blue">${e.role}</span></td><td>${statusBadge(e.status)}</td><td><button class="btn btn-sm" data-toggle-emp="${e.id}">${e.status === 'active' ? 'Khóa' : 'Mở khóa'}</button></td></tr>`).join('')}</tbody>
-        </table></div></div>`;
-
+      ? `<div class="kanban-grid">${list.map(e => `<div class="emp-card"><div class="avatar">${e.name.split(' ').slice(-1)[0][0]}</div><div style="flex:1;min-width:0;"><div style="font-weight:600;">${e.name}</div><div style="font-size:12px;color:var(--muted-foreground);">${e.email}</div><div style="margin-top:8px;display:flex;gap:5px;flex-wrap:wrap;"><span class="badge b-blue">${e.role}</span><span class="badge b-gray">${e.team}</span>${statusBadge(e.status)}</div><div style="margin-top:10px;"><button class="btn btn-sm" data-toggle-emp="${e.id}">${e.status === 'active' ? 'Khóa' : 'Mở khóa'}</button></div></div></div>`).join('')}</div>`
+      : `<div class="panel"><div class="table-wrap"><table><thead><tr><th>Họ tên</th><th>Email</th><th>Team</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${list.map(e => `<tr><td><strong>${e.name}</strong></td><td>${e.email}</td><td>${e.team}</td><td><span class="badge b-blue">${e.role}</span></td><td>${statusBadge(e.status)}</td><td><button class="btn btn-sm" data-toggle-emp="${e.id}">${e.status === 'active' ? 'Khóa' : 'Mở khóa'}</button></td></tr>`).join('')}</tbody></table></div></div>`;
     bindSearch();
     document.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { state.empView = b.dataset.ev; render(); });
     document.querySelectorAll('[data-toggle-emp]').forEach(b => b.onclick = () => {
       const emp = state.employees.find(x => x.id === Number(b.dataset.toggleEmp));
-      if (emp.id === 1) { toast('Không thể tự khóa Admin đang đăng nhập'); return; }
+      if (emp.id === 1) { toast('Không thể tự khóa Admin'); return; }
       emp.status = emp.status === 'active' ? 'disabled' : 'active';
       toast(`Đã cập nhật ${emp.name}`);
       render();
     });
     document.getElementById('btnNewEmp').onclick = () => {
-      document.getElementById('modalBox').innerHTML = `
-        <div class="modal-head"><span>Tạo nhân viên mới</span><button class="btn btn-sm" id="closeModal">Đóng</button></div>
-        <div class="modal-body"><div class="form-grid">
-          <div class="form-group"><label>Họ tên *</label><input id="eName" /></div>
-          <div class="form-group"><label>Email *</label><input id="eEmail" /></div>
-          <div class="form-group"><label>Vai trò</label><select id="eRole"><option>SALES</option><option>AM</option><option>SALES_LEAD</option><option>ACCOUNTANT</option><option>ADMIN</option></select></div>
-          <div class="form-group"><label>Team</label><input id="eTeam" value="Global Team 1" /></div>
-        </div></div>
-        <div class="modal-foot"><button class="btn" id="cancelModal">Hủy</button><button class="btn btn-primary" id="saveEmp">Lưu</button></div>`;
+      document.getElementById('modalBox').innerHTML = `<div class="modal-head"><span>Tạo nhân viên mới</span><button class="btn btn-sm" id="closeModal">Đóng</button></div><div class="modal-body"><div class="form-grid"><div class="form-group"><label>Họ tên *</label><input id="eName" /></div><div class="form-group"><label>Email *</label><input id="eEmail" /></div><div class="form-group"><label>Vai trò</label><select id="eRole"><option>SALES</option><option>AM</option><option>SALES_LEAD</option><option>ACCOUNTANT</option><option>ADMIN</option></select></div><div class="form-group"><label>Team</label><input id="eTeam" value="Global Team 1" /></div></div></div><div class="modal-foot"><button class="btn" id="cancelModal">Hủy</button><button class="btn btn-primary" id="saveEmp">Lưu</button></div>`;
       document.getElementById('modalBackdrop').classList.add('open');
       document.getElementById('closeModal').onclick = document.getElementById('cancelModal').onclick = closeModal;
       document.getElementById('saveEmp').onclick = () => {
@@ -1283,7 +1168,7 @@
         if (!name || !email) { toast('Nhập đủ Họ tên và Email'); return; }
         state.employees.push({ id: Date.now(), name, email, role: document.getElementById('eRole').value, team: document.getElementById('eTeam').value, status: 'active' });
         closeModal();
-        toast('Đã tạo nhân viên ' + name);
+        toast('Đã tạo ' + name);
         render();
       };
     };
@@ -1293,86 +1178,43 @@
     const q = state.search.toLowerCase();
     const list = scopedCustomers().filter(c => !q || c.name.toLowerCase().includes(q) || c.ownerName.toLowerCase().includes(q));
     const stages = [['NEW', 'New'], ['QUALIFIED', 'Qualified'], ['PROPOSITION', 'Proposition'], ['WON', 'Won']];
-
-    document.getElementById('tbCrumb').textContent = 'CRM — Khách hàng & Pipeline';
+    document.getElementById('tbCrumb').textContent = '3.2.1 · CRM — Khách hàng & Pipeline';
     document.getElementById('tbMainTaskTag').innerHTML = taskTag('3.2.1 · US-01');
     document.getElementById('pageHeader').innerHTML = `
-      <div class="ph-left"><span class="badge b-accent">${list.length} khách hàng</span></div>
+      <div class="ph-left"><span class="badge b-gray">${list.length} khách hàng</span></div>
       <div class="ph-right">
         <input class="search-input" id="searchBox" placeholder="Tìm khách hàng, Sale..." value="${state.search}" />
-        <div class="view-switch">
-          <button class="${state.crmView === 'kanban' ? 'active' : ''}" data-cv="kanban">Kanban</button>
-          <button class="${state.crmView === 'list' ? 'active' : ''}" data-cv="list">List</button>
-        </div>
+        <div class="view-switch"><button class="${state.crmView === 'kanban' ? 'active' : ''}" data-cv="kanban">Kanban</button><button class="${state.crmView === 'list' ? 'active' : ''}" data-cv="list">List</button></div>
         <button class="btn btn-primary" id="btnNewCust">${ICONS.plus} Khách hàng mới</button>
       </div>`;
-
     document.getElementById('mainView').innerHTML = state.crmView === 'kanban'
       ? `<div class="pipeline-cols">${stages.map(([k, lbl]) => {
           const items = list.filter(c => c.stage === k);
           return `<div class="k-col"><div class="k-col-head"><span>${lbl}</span><span class="badge b-gray">${items.length}</span></div>
-            ${items.map(c => {
-              const cnt = state.adAccounts.filter(a => a.customerId === c.id).length;
-              return `<div class="k-card" data-open-cust="${c.id}">
-                <div class="k-card-title">${c.name}</div>
-                <div style="font-size:12px;color:var(--muted);">${c.contact}</div>
-                <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;">
-                  <span class="badge b-accent">Fee ${c.feePct}%</span><span class="badge b-blue">${cnt} TK</span>
-                  ${c.spendYesterdayUsd > 0 ? `<span class="badge b-green">${fmtUsd(c.spendYesterdayUsd)}/ngày</span>` : ''}
-                </div>
-                <div class="k-card-meta"><span>${c.ownerName}</span><span>AM: ${c.amName}</span></div>
-              </div>`;
-            }).join('')}
+            ${items.map(c => `<div class="k-card" data-open-cust="${c.id}">
+              <div class="k-card-title">${c.name}</div>
+              <div style="font-size:12px;color:var(--muted-foreground);">${c.contact}</div>
+              <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;"><span class="badge b-amber">Fee ${c.feePct}%</span><span class="badge b-blue">${state.adAccounts.filter(a => a.customerId === c.id).length} TK</span>${c.spendYesterdayUsd > 0 ? `<span class="badge b-green">${fmtUsd(c.spendYesterdayUsd)}/ngày</span>` : ''}</div>
+              <div class="k-card-meta"><span>${c.ownerName}</span><span>AM: ${c.amName}</span></div>
+            </div>`).join('')}
           </div>`;
         }).join('')}</div>`
-      : `<div class="panel"><div class="table-wrap"><table>
-          <thead><tr><th>Khách hàng</th><th>Liên hệ</th><th>Sale</th><th>AM</th><th>Stage</th><th class="num">Fee %</th><th class="num">Hôm qua (USD)</th></tr></thead>
-          <tbody>${list.map(c => `<tr class="clickable" data-open-cust="${c.id}"><td><strong>${c.name}</strong></td><td>${c.contact}</td><td>${c.ownerName}</td><td>${c.amName}</td><td><span class="badge b-blue">${c.stage}</span></td><td class="num">${c.feePct}%</td><td class="num"><strong>${fmtUsd(c.spendYesterdayUsd)}</strong></td></tr>`).join('')}</tbody>
-        </table></div></div>`;
-
+      : `<div class="panel"><div class="table-wrap"><table><thead><tr><th>Khách hàng</th><th>Liên hệ</th><th>Sale</th><th>AM</th><th>Stage</th><th class="num">Fee %</th><th class="num">Hôm qua (USD)</th></tr></thead><tbody>${list.map(c => `<tr class="clickable" data-open-cust="${c.id}"><td><strong>${c.name}</strong></td><td>${c.contact}</td><td>${c.ownerName}</td><td>${c.amName}</td><td><span class="badge b-blue">${c.stage}</span></td><td class="num">${c.feePct}%</td><td class="num"><strong>${fmtUsd(c.spendYesterdayUsd)}</strong></td></tr>`).join('')}</tbody></table></div></div>`;
     bindSearch();
     document.querySelectorAll('[data-cv]').forEach(b => b.onclick = () => { state.crmView = b.dataset.cv; render(); });
     document.querySelectorAll('[data-open-cust]').forEach(el => el.onclick = () => {
       const c = getCustomer(Number(el.dataset.openCust));
       const accs = state.adAccounts.filter(a => a.customerId === c.id);
-      document.getElementById('drawerBox').innerHTML = `
-        <div class="modal-head"><span>${c.name}</span><button class="btn btn-sm" id="closeDrawer">Đóng</button></div>
-        <div class="modal-body">
-          <div class="form-grid">
-            <div class="form-group"><label>Sale phụ trách</label><input value="${c.ownerName}" readonly /></div>
-            <div class="form-group"><label>Service Fee (%)</label><input id="dFee" type="number" value="${c.feePct}" ${state.role === 'SALES' ? 'readonly' : ''} /></div>
-          </div>
-          <div class="form-group"><label>Giai đoạn</label><select id="dStage">${['NEW', 'QUALIFIED', 'PROPOSITION', 'WON'].map(s => `<option ${c.stage === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
-          <button class="btn btn-primary btn-sm" id="saveCustDrawer">Lưu</button>
-          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
-          <div style="font-weight:700;margin-bottom:8px;">Tài khoản quảng cáo đang gắn (${accs.length})</div>
-          <table><thead><tr><th>Tên TK</th><th>Trạng thái</th><th class="num">Số dư</th></tr></thead><tbody>${accs.map(a => `<tr><td><strong>${a.name}</strong></td><td>${statusBadge(a.status)}</td><td class="num">${a.currency === 'VND' ? fmtVnd(a.balance) : fmtUsd(a.balance)}</td></tr>`).join('')}</tbody></table>
-        </div>`;
+      document.getElementById('drawerBox').innerHTML = `<div class="modal-head"><span>${c.name}</span><button class="btn btn-sm" id="closeDrawer">Đóng</button></div><div class="modal-body"><div class="form-grid"><div class="form-group"><label>Sale</label><input value="${c.ownerName}" readonly /></div><div class="form-group"><label>Service Fee %</label><input id="dFee" type="number" value="${c.feePct}" ${state.role === 'SALES' ? 'readonly' : ''} /></div></div><div class="form-group"><label>Stage</label><select id="dStage">${['NEW', 'QUALIFIED', 'PROPOSITION', 'WON'].map(s => `<option ${c.stage === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div><button class="btn btn-primary btn-sm" id="saveCustDrawer">Lưu</button><hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" /><div style="font-weight:600;margin-bottom:8px;">Tài khoản đang gắn (${accs.length})</div><table><thead><tr><th>Tên TK</th><th>Trạng thái</th><th class="num">Số dư</th></tr></thead><tbody>${accs.map(a => `<tr><td><strong>${a.name}</strong></td><td>${statusBadge(a.status)}</td><td class="num">${a.currency === 'VND' ? fmtVnd(a.balance) : fmtUsd(a.balance)}</td></tr>`).join('')}</tbody></table></div>`;
       document.getElementById('drawerBackdrop').classList.add('open');
       document.getElementById('closeDrawer').onclick = () => document.getElementById('drawerBackdrop').classList.remove('open');
-      document.getElementById('saveCustDrawer').onclick = () => {
-        c.stage = document.getElementById('dStage').value;
-        if (state.role !== 'SALES') c.feePct = Number(document.getElementById('dFee').value) || 0;
-        document.getElementById('drawerBackdrop').classList.remove('open');
-        toast('Đã cập nhật ' + c.name);
-        render();
-      };
+      document.getElementById('saveCustDrawer').onclick = () => { c.stage = document.getElementById('dStage').value; if (state.role !== 'SALES') c.feePct = Number(document.getElementById('dFee').value) || 0; document.getElementById('drawerBackdrop').classList.remove('open'); toast('Đã cập nhật'); render(); };
     });
     document.getElementById('btnNewCust').onclick = () => {
-      document.getElementById('modalBox').innerHTML = `
-        <div class="modal-head"><span>Tạo khách hàng mới</span><button class="btn btn-sm" id="closeModal">Đóng</button></div>
-        <div class="modal-body"><div class="form-group"><label>Tên khách hàng *</label><input id="cName" /></div><div class="form-grid"><div class="form-group"><label>Liên hệ</label><input id="cContact" /></div><div class="form-group"><label>Service Fee %</label><input id="cFee" type="number" value="6" /></div></div></div>
-        <div class="modal-foot"><button class="btn" id="cancelModal">Hủy</button><button class="btn btn-primary" id="saveCust">Tạo</button></div>`;
+      document.getElementById('modalBox').innerHTML = `<div class="modal-head"><span>Tạo khách hàng mới</span><button class="btn btn-sm" id="closeModal">Đóng</button></div><div class="modal-body"><div class="form-group"><label>Tên khách *</label><input id="cName" /></div><div class="form-grid"><div class="form-group"><label>Liên hệ</label><input id="cContact" /></div><div class="form-group"><label>Fee %</label><input id="cFee" type="number" value="6" /></div></div></div><div class="modal-foot"><button class="btn" id="cancelModal">Hủy</button><button class="btn btn-primary" id="saveCust">Tạo</button></div>`;
       document.getElementById('modalBackdrop').classList.add('open');
       document.getElementById('closeModal').onclick = document.getElementById('cancelModal').onclick = closeModal;
-      document.getElementById('saveCust').onclick = () => {
-        const name = document.getElementById('cName').value.trim();
-        if (!name) { toast('Nhập tên khách'); return; }
-        state.customers.unshift({ id: Date.now(), name, contact: document.getElementById('cContact').value, ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: Number(document.getElementById('cFee').value) || 0, taxPct: 0, stage: 'NEW', spendYesterdayUsd: 0, spendPrevUsd: 0, spendMonthVnd: 0, note: '' });
-        closeModal();
-        toast('Đã thêm ' + name);
-        render();
-      };
+      document.getElementById('saveCust').onclick = () => { const n = document.getElementById('cName').value.trim(); if (!n) { toast('Nhập tên khách'); return; } state.customers.unshift({ id: Date.now(), name: n, contact: document.getElementById('cContact').value, ownerId: 2, ownerName: 'Sale A (Linh)', amName: 'Lê Hải', feePct: Number(document.getElementById('cFee').value) || 0, cbPct: 0, stage: 'NEW', spendYesterdayUsd: 0, spendPrevUsd: 0, spendMonthUsd: 0, spendMonthVnd: 0, settled: false, note: '' }); closeModal(); toast('Đã thêm ' + n); render(); };
     };
   }
 
@@ -1380,42 +1222,13 @@
     const q = state.search.toLowerCase();
     const list = scopedBcs().filter(b => !q || b.name.toLowerCase().includes(q) || b.id.includes(q));
     const canEdit = state.role !== 'SALES';
-
-    document.getElementById('tbCrumb').textContent = 'Manage · Business Center';
+    document.getElementById('tbCrumb').textContent = '3.3.1 · Manage · Business Center';
     document.getElementById('tbMainTaskTag').innerHTML = taskTag('3.3.1 · US-01');
-    document.getElementById('pageHeader').innerHTML = `
-      <div class="ph-left"><span class="badge b-blue">${list.length} Business Centers</span></div>
-      <div class="ph-right">
-        <input class="search-input" id="searchBox" placeholder="Tìm tên BC hoặc BC ID..." value="${state.search}" />
-        <button class="btn btn-teal" id="btnSyncBc">${ICONS.refresh} Sync Now</button>
-      </div>`;
-
-    document.getElementById('mainView').innerHTML = `
-      <div class="panel">
-        <div class="panel-head"><div class="panel-title-wrap"><h3 class="panel-title">Danh sách Business Center &amp; Cấu hình Reverse Billing</h3>${taskTag('3.3.1 · US-01')}</div><span class="ph-sub">${canEdit ? 'Bật/tắt trực tiếp cờ đồng bộ' : 'Chế độ chỉ đọc (Sale)'}</span></div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Name</th><th>Type</th><th>Parent BC</th><th>AM</th><th>Sale</th><th>Is Reseller</th><th>Is Agency</th><th>Is Reverse Billing</th><th>Need Sync</th><th>Owner</th><th>Status</th><th class="num">Balance</th><th>Last Sync</th></tr></thead>
-          <tbody>${list.map(b => `<tr>
-            <td><strong>${b.name}</strong><div style="font-size:11px;color:var(--muted);">ID: ${b.id}</div></td>
-            <td><span class="badge ${b.type === 'Agency' ? 'b-accent' : 'b-gray'}">${b.type}</span></td>
-            <td>${b.parent}</td><td>${b.am}</td><td>${b.sale}</td>
-            <td class="checkbox-cell"><input type="checkbox" ${b.isReseller ? 'checked' : ''} ${canEdit ? '' : 'disabled'} data-bc-flag="${b.id}:isReseller" /></td>
-            <td class="checkbox-cell"><input type="checkbox" ${b.isAgency ? 'checked' : ''} ${canEdit ? '' : 'disabled'} data-bc-flag="${b.id}:isAgency" /></td>
-            <td class="checkbox-cell"><input type="checkbox" ${b.isReverseBilling ? 'checked' : ''} ${canEdit ? '' : 'disabled'} data-bc-flag="${b.id}:isReverseBilling" /></td>
-            <td class="checkbox-cell"><input type="checkbox" ${b.needSync ? 'checked' : ''} ${canEdit ? '' : 'disabled'} data-bc-flag="${b.id}:needSync" /></td>
-            <td>${b.owner}</td><td>${statusBadge(b.status)}</td><td class="num"><strong>${fmtUsd(b.balance)}</strong></td><td>${b.lastSync}</td>
-          </tr>`).join('')}</tbody>
-        </table></div>
-      </div>`;
-
+    document.getElementById('pageHeader').innerHTML = `<div class="ph-left"><span class="badge b-blue">${list.length} Business Centers</span></div><div class="ph-right"><input class="search-input" id="searchBox" placeholder="Tìm BC hoặc BC ID..." value="${state.search}" /><button class="btn btn-dark" id="btnSyncBc">${ICONS.refresh} Sync Now</button></div>`;
+    document.getElementById('mainView').innerHTML = `<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h3 class="panel-title">Business Center &amp; Cấu hình Reverse Billing</h3>${taskTag('3.3.1 · US-01')}</div><span class="ph-sub">${canEdit ? 'Bật/tắt trực tiếp cờ đồng bộ' : 'Chỉ đọc'}</span></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Parent BC</th><th>AM</th><th>Sale</th><th>Reseller</th><th>Agency</th><th>Reverse Billing</th><th>Need Sync</th><th>Owner</th><th>Status</th><th class="num">Balance</th><th>Last Sync</th></tr></thead><tbody>${list.map(b => `<tr><td><strong>${b.name}</strong><div class="mono" style="font-size:11px;color:var(--muted-foreground);">ID: ${b.id}</div></td><td><span class="badge ${b.type === 'Agency' ? 'b-blue' : 'b-gray'}">${b.type}</span></td><td>${b.parent}</td><td>${b.am}</td><td>${b.sale}</td><td class="checkbox-cell"><input type="checkbox" ${b.isReseller ? 'checked' : ''} ${canEdit ? '' : 'disabled'} data-bc-flag="${b.id}:isReseller" /></td><td class="checkbox-cell"><input type="checkbox" ${b.isAgency ? 'checked' : ''} ${canEdit ? '' : 'disabled'} data-bc-flag="${b.id}:isAgency" /></td><td class="checkbox-cell"><input type="checkbox" ${b.isReverseBilling ? 'checked' : ''} ${canEdit ? '' : 'disabled'} data-bc-flag="${b.id}:isReverseBilling" /></td><td class="checkbox-cell"><input type="checkbox" ${b.needSync ? 'checked' : ''} ${canEdit ? '' : 'disabled'} data-bc-flag="${b.id}:needSync" /></td><td>${b.owner}</td><td>${statusBadge(b.status)}</td><td class="num"><strong>${fmtUsd(b.balance)}</strong></td><td class="mono">${b.lastSync}</td></tr>`).join('')}</tbody></table></div></div>`;
     bindSearch();
-    document.querySelectorAll('[data-bc-flag]').forEach(cb => cb.onchange = () => {
-      const [id, field] = cb.dataset.bcFlag.split(':');
-      const bc = state.bcs.find(x => x.id === id);
-      bc[field] = cb.checked;
-      toast(`Đã cập nhật ${field} = ${cb.checked}`);
-    });
-    document.getElementById('btnSyncBc').onclick = () => { state.bcs.forEach(b => { if (b.needSync) b.lastSync = 'Vừa xong'; }); toast('Đã xếp lịch Sync BC + Reverse Billing'); render(); };
+    document.querySelectorAll('[data-bc-flag]').forEach(cb => cb.onchange = () => { const [id, f] = cb.dataset.bcFlag.split(':'); state.bcs.find(x => x.id === id)[f] = cb.checked; toast(`Cập nhật ${f}=${cb.checked}`); });
+    document.getElementById('btnSyncBc').onclick = () => { state.bcs.forEach(b => { if (b.needSync) b.lastSync = 'Vừa xong'; }); toast('Đã xếp lịch Sync BC'); render(); };
   }
 
   function renderAdAccounts() {
@@ -1427,65 +1240,26 @@
       const cust = getCustomer(a.customerId);
       return !q || a.name.toLowerCase().includes(q) || a.id.includes(q) || (cust && cust.name.toLowerCase().includes(q));
     });
-
-    document.getElementById('tbCrumb').textContent = 'Manage · Ad Accounts & TikTok Tasks';
+    document.getElementById('tbCrumb').textContent = '3.3.1 · Manage · Ad Accounts & TikTok Tasks';
     document.getElementById('tbMainTaskTag').innerHTML = taskTag('3.3.1 · US-02');
-    document.getElementById('pageHeader').innerHTML = `
-      <div class="ph-left"><span class="badge b-blue">${filtered.length} Ad Accounts</span></div>
-      <div class="ph-right">
-        <input class="search-input" id="searchBox" placeholder="Tìm ID, tên TK, khách hàng..." value="${state.search}" />
-        <select class="filter-select" id="bcFilterSel"><option value="ALL">Tất cả BC</option>${[...new Set(state.bcs.map(b => b.name))].map(n => `<option value="${n}" ${state.bcFilter === n ? 'selected' : ''}>${n}</option>`).join('')}</select>
-        <select class="filter-select" id="stFilterSel"><option value="ALL">Mọi trạng thái</option><option value="APPROVED" ${state.statusFilter === 'APPROVED' ? 'selected' : ''}>Approved</option><option value="IN_REVIEW" ${state.statusFilter === 'IN_REVIEW' ? 'selected' : ''}>In Review</option><option value="PUNISHED" ${state.statusFilter === 'PUNISHED' ? 'selected' : ''}>Punished</option></select>
-      </div>`;
-
-    let body = `<div class="subtabs">
-      <button class="subtab ${state.adTab === 'accounts' ? 'active' : ''}" data-at="accounts">TT Ad Account - All (${filtered.length}) ${taskTag('3.3.1 · US-02')}</button>
-      <button class="subtab ${state.adTab === 'tasks' ? 'active' : ''}" data-at="tasks">TikTok Tasks Kanban (${state.tasks.length}) ${taskTag('3.3.1 · US-02')}</button>
-    </div>`;
-
+    document.getElementById('pageHeader').innerHTML = `<div class="ph-left"><span class="badge b-blue">${filtered.length} Ad Accounts</span></div><div class="ph-right"><input class="search-input" id="searchBox" placeholder="Tìm ID, tên TK, khách..." value="${state.search}" /><select class="filter-select" id="bcFilterSel"><option value="ALL">Tất cả BC</option>${[...new Set(state.bcs.map(b => b.name))].map(n => `<option value="${n}" ${state.bcFilter === n ? 'selected' : ''}>${n}</option>`).join('')}</select><select class="filter-select" id="stFilterSel"><option value="ALL">Mọi trạng thái</option><option value="APPROVED" ${state.statusFilter === 'APPROVED' ? 'selected' : ''}>Approved</option><option value="IN_REVIEW" ${state.statusFilter === 'IN_REVIEW' ? 'selected' : ''}>In Review</option><option value="PUNISHED" ${state.statusFilter === 'PUNISHED' ? 'selected' : ''}>Punished</option></select></div>`;
+    let body = `<div class="subtabs"><button class="subtab ${state.adTab === 'accounts' ? 'active' : ''}" data-at="accounts">TT Ad Account - All (${filtered.length}) ${taskTag('3.3.1 · US-02')}</button><button class="subtab ${state.adTab === 'tasks' ? 'active' : ''}" data-at="tasks">TikTok Tasks Kanban (${state.tasks.length}) ${taskTag('3.3.1 · US-02')}</button></div>`;
     if (state.adTab === 'accounts') {
-      const zeroCount = accs.filter(a => a.balance === 0).length;
-      const unassigned = accs.filter(a => !a.customerId).length;
-      const punished = accs.filter(a => a.status === 'PUNISHED').length;
-      body += `
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Tổng Ad Accounts</span></div><div class="kpi-val">${accs.length}</div></div>
-          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Chưa gắn khách</span></div><div class="kpi-val" style="color:var(--accent);">${unassigned}</div></div>
-          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Hết số dư ($0)</span></div><div class="kpi-val" style="color:var(--amber);">${zeroCount}</div></div>
-          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Bị Punished</span></div><div class="kpi-val" style="color:var(--red);">${punished}</div></div>
-        </div>
-        <div class="bulk-bar ${state.selectedAdIds.size > 0 ? 'show' : ''}">
-          <span>Đã chọn <strong>${state.selectedAdIds.size}</strong> tài khoản</span>
-          <div style="display:flex;gap:8px;"><button class="btn btn-teal btn-sm" id="btnBulkAssign">Gắn khách hàng loạt</button><button class="btn btn-danger btn-sm" id="btnBulkUnassign">Gỡ hàng loạt</button></div>
-        </div>
-        <div class="panel"><div class="table-wrap"><table>
-          <thead><tr><th><input type="checkbox" id="checkAllAds" /></th><th>Ad Account ID</th><th>Account Name</th><th>BC</th><th>Khách hàng</th><th>Sale</th><th>Currency</th><th class="num">Total Spend</th><th class="num">Balance</th><th>Status</th><th>Thao tác</th></tr></thead>
-          <tbody>${filtered.map(a => {
-            const c = getCustomer(a.customerId);
-            return `<tr>
-              <td><input type="checkbox" class="ad-cb" data-ad-cb="${a.id}" ${state.selectedAdIds.has(a.id) ? 'checked' : ''} /></td>
-              <td><code>${a.id}</code></td><td><strong>${a.name}</strong></td><td>${a.bc}</td>
-              <td>${c ? `<span class="badge b-accent">${c.name}</span>` : '<span class="badge b-gray">Chưa gắn</span>'}</td>
-              <td>${c ? c.ownerName : '—'}</td><td>${a.currency}</td>
-              <td class="num">${a.currency === 'VND' ? fmtVnd(a.totalSpend) : fmtUsd(a.totalSpend)}</td>
-              <td class="num"><strong>${a.currency === 'VND' ? fmtVnd(a.balance) : fmtUsd(a.balance)}</strong></td>
-              <td>${statusBadge(a.status)}</td>
-              <td><button class="btn btn-sm" data-assign-one="${a.id}">${c ? 'Đổi khách' : 'Gắn khách'}</button></td>
-            </tr>`;
-          }).join('')}</tbody>
-        </table></div></div>`;
+      body += `<div class="metric-rail">
+        <div class="metric-cell"><div class="kpi-label">Tổng Ad Accounts</div><div class="kpi-val">${accs.length}</div></div>
+        <div class="metric-cell"><div class="kpi-label">Chưa gắn khách</div><div class="kpi-val" style="color:var(--accent);">${accs.filter(a => !a.customerId).length}</div></div>
+        <div class="metric-cell"><div class="kpi-label">Hết số dư ($0)</div><div class="kpi-val" style="color:var(--fl-tint-amber-ink);">${accs.filter(a => a.balance === 0).length}</div></div>
+        <div class="metric-cell"><div class="kpi-label">Bị Punished</div><div class="kpi-val" style="color:var(--fl-tint-pink-ink);">${accs.filter(a => a.status === 'PUNISHED').length}</div></div>
+      </div>
+      <div class="bulk-bar ${state.selectedAdIds.size > 0 ? 'show' : ''}"><span>Đã chọn <strong>${state.selectedAdIds.size}</strong> tài khoản</span><div style="display:flex;gap:8px;"><button class="btn btn-primary btn-sm" id="btnBulkAssign">Gắn khách hàng loạt</button><button class="btn btn-danger btn-sm" id="btnBulkUnassign">Gỡ hàng loạt</button></div></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="checkAllAds" /></th><th>Ad Account ID</th><th>Account Name</th><th>BC</th><th>Khách hàng</th><th>Sale</th><th>Currency</th><th class="num">Total Spend</th><th class="num">Balance</th><th>Status</th><th>Thao tác</th></tr></thead><tbody>${filtered.map(a => {
+        const c = getCustomer(a.customerId);
+        return `<tr><td><input type="checkbox" class="ad-cb" data-ad-cb="${a.id}" ${state.selectedAdIds.has(a.id) ? 'checked' : ''} /></td><td><code>${a.id}</code></td><td><strong>${a.name}</strong></td><td>${a.bc}</td><td>${c ? `<span class="badge b-blue">${c.name}</span>` : '<span class="badge b-gray">Chưa gắn</span>'}</td><td>${c ? c.ownerName : '—'}</td><td>${a.currency}</td><td class="num">${a.currency === 'VND' ? fmtVnd(a.totalSpend) : fmtUsd(a.totalSpend)}</td><td class="num"><strong>${a.currency === 'VND' ? fmtVnd(a.balance) : fmtUsd(a.balance)}</strong></td><td>${statusBadge(a.status)}</td><td><button class="btn btn-sm" data-assign-one="${a.id}">${c ? 'Đổi khách' : 'Gắn khách'}</button></td></tr>`;
+      }).join('')}</tbody></table></div></div>`;
     } else {
       const cols = ['Draft', 'Waiting AM', 'Waiting Sales', 'In Progress', 'Done'];
-      body += `<div class="tasks-cols">${cols.map(col => `<div class="k-col">
-        <div class="k-col-head"><span>${col}</span><span class="badge b-gray">${state.tasks.filter(t => t.stage === col).length}</span></div>
-        ${state.tasks.filter(t => t.stage === col).map(t => `<div class="k-card">
-          <div style="font-size:11px;color:var(--teal);font-weight:700;">${t.id} · ${t.type}</div>
-          <div class="k-card-title" style="margin-top:4px;">${t.title}</div>
-          <div class="k-card-meta"><span>${t.customer}</span><span class="badge ${t.priority === 'Khẩn' ? 'b-red' : 'b-blue'}">${t.priority}</span></div>
-        </div>`).join('')}
-      </div>`).join('')}</div>`;
+      body += `<div class="tasks-cols">${cols.map(col => `<div class="k-col"><div class="k-col-head"><span>${col}</span><span class="badge b-gray">${state.tasks.filter(t => t.stage === col).length}</span></div>${state.tasks.filter(t => t.stage === col).map(t => `<div class="k-card"><div class="mono" style="font-size:10.5px;color:var(--fl-tint-blue-ink);">${t.id} · ${t.type}</div><div class="k-card-title" style="margin-top:4px;">${t.title}</div><div class="k-card-meta"><span>${t.customer}</span><span class="badge ${t.priority === 'Khẩn' ? 'b-pink' : 'b-blue'}">${t.priority}</span></div></div>`).join('')}</div>`).join('')}</div>`;
     }
-
     document.getElementById('mainView').innerHTML = body;
     bindSearch();
     document.getElementById('bcFilterSel').onchange = e => { state.bcFilter = e.target.value; render(); };
@@ -1495,129 +1269,45 @@
       document.getElementById('checkAllAds').onchange = e => { if (e.target.checked) filtered.forEach(a => state.selectedAdIds.add(a.id)); else state.selectedAdIds.clear(); render(); };
       document.querySelectorAll('.ad-cb').forEach(cb => cb.onchange = () => { if (cb.checked) state.selectedAdIds.add(cb.dataset.adCb); else state.selectedAdIds.delete(cb.dataset.adCb); render(); });
       document.querySelectorAll('[data-assign-one]').forEach(b => b.onclick = () => openAssignModal([b.dataset.assignOne]));
-      const ba = document.getElementById('btnBulkAssign');
-      if (ba) ba.onclick = () => openAssignModal([...state.selectedAdIds]);
-      const bu = document.getElementById('btnBulkUnassign');
-      if (bu) bu.onclick = () => { state.selectedAdIds.forEach(id => { const a = state.adAccounts.find(x => x.id === id); if (a) a.customerId = null; }); state.selectedAdIds.clear(); toast('Đã gỡ khách hàng loạt'); render(); };
+      const ba = document.getElementById('btnBulkAssign'); if (ba) ba.onclick = () => openAssignModal([...state.selectedAdIds]);
+      const bu = document.getElementById('btnBulkUnassign'); if (bu) bu.onclick = () => { state.selectedAdIds.forEach(id => { const a = state.adAccounts.find(x => x.id === id); if (a) a.customerId = null; }); state.selectedAdIds.clear(); toast('Đã gỡ hàng loạt'); render(); };
     }
   }
 
   function openAssignModal(adIds) {
-    document.getElementById('modalBox').innerHTML = `
-      <div class="modal-head"><span>Gắn ${adIds.length} Ad Account vào Khách hàng</span><button class="btn btn-sm" id="closeModal">Đóng</button></div>
-      <div class="modal-body"><div class="form-group"><label>Khách hàng (CRM)</label><select id="assignCustSel">${state.customers.map(c => `<option value="${c.id}">${c.name} (${c.ownerName})</option>`).join('')}</select></div></div>
-      <div class="modal-foot"><button class="btn" id="cancelModal">Hủy</button><button class="btn btn-primary" id="confirmAssign">Xác nhận</button></div>`;
+    document.getElementById('modalBox').innerHTML = `<div class="modal-head"><span>Gắn ${adIds.length} Ad Account</span><button class="btn btn-sm" id="closeModal">Đóng</button></div><div class="modal-body"><div class="form-group"><label>Khách hàng (CRM)</label><select id="assignCustSel">${state.customers.map(c => `<option value="${c.id}">${c.name} (${c.ownerName})</option>`).join('')}</select></div></div><div class="modal-foot"><button class="btn" id="cancelModal">Hủy</button><button class="btn btn-primary" id="confirmAssign">Xác nhận</button></div>`;
     document.getElementById('modalBackdrop').classList.add('open');
     document.getElementById('closeModal').onclick = document.getElementById('cancelModal').onclick = closeModal;
-    document.getElementById('confirmAssign').onclick = () => {
-      const cid = Number(document.getElementById('assignCustSel').value);
-      adIds.forEach(id => { const a = state.adAccounts.find(x => x.id === id); if (a) a.customerId = cid; });
-      state.selectedAdIds.clear();
-      closeModal();
-      toast('Đã gắn thành công ' + adIds.length + ' tài khoản');
-      render();
-    };
+    document.getElementById('confirmAssign').onclick = () => { const cid = Number(document.getElementById('assignCustSel').value); adIds.forEach(id => { const a = state.adAccounts.find(x => x.id === id); if (a) a.customerId = cid; }); state.selectedAdIds.clear(); closeModal(); toast('Đã gắn ' + adIds.length + ' TK'); render(); };
   }
 
-  function renderReports() {
-    const mult = state.reportGranularity === 'daily' ? 1 : (state.reportGranularity === 'weekly' ? 7 : 30);
-    const rowsData = scopedCustomers().map(c => {
-      const usd = c.spendYesterdayUsd * mult;
-      const vnd = c.spendMonthVnd ? Math.round((c.spendMonthVnd / 30) * mult) : 0;
-      return { c, usd, vnd, feeUsd: usd * c.feePct / 100 };
-    }).filter(r => state.reportCurrency === 'ALL' ? true : (state.reportCurrency === 'USD' ? (r.usd > 0 || r.vnd === 0) : r.vnd > 0));
-
-    const totUsd = rowsData.reduce((s, r) => s + r.usd, 0);
-    const totVnd = rowsData.reduce((s, r) => s + r.vnd, 0);
-    const totFee = rowsData.reduce((s, r) => s + r.feeUsd, 0);
-
-    document.getElementById('tbCrumb').textContent = 'Report — Chi tiêu USD & VND';
-    document.getElementById('tbMainTaskTag').innerHTML = taskTag('3.4.1 · US-01');
-    document.getElementById('pageHeader').innerHTML = `
-      <div class="ph-left"><span class="badge b-blue">Tổng USD: ${fmtUsd(totUsd)} · VND: ${fmtVnd(totVnd)}</span></div>
-      <div class="ph-right">
-        <div class="view-switch">
-          <button class="${state.reportGranularity === 'daily' ? 'active' : ''}" data-rg="daily">Daily</button>
-          <button class="${state.reportGranularity === 'weekly' ? 'active' : ''}" data-rg="weekly">Weekly</button>
-          <button class="${state.reportGranularity === 'monthly' ? 'active' : ''}" data-rg="monthly">Monthly</button>
-        </div>
-        <select class="filter-select" id="repCurr"><option value="ALL" ${state.reportCurrency === 'ALL' ? 'selected' : ''}>Tách cột USD &amp; VND</option><option value="USD" ${state.reportCurrency === 'USD' ? 'selected' : ''}>Chỉ USD</option><option value="VND" ${state.reportCurrency === 'VND' ? 'selected' : ''}>Chỉ VND</option></select>
-        <button class="btn btn-teal" id="btnExportCsv">${ICONS.download} Export CSV</button>
-      </div>`;
-
-    document.getElementById('mainView').innerHTML = `
-      <div class="panel">
-        <div class="panel-head"><div class="panel-title-wrap"><h3 class="panel-title">Báo cáo chi tiêu theo Khách hàng (${state.reportGranularity.toUpperCase()})</h3>${taskTag('3.4.1 · US-01')}</div></div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Khách hàng</th><th>Sale phụ trách</th><th class="num">Service Fee %</th><th class="num">Chi tiêu (USD)</th><th class="num">Chi tiêu (VND)</th><th class="num">Phí ước tính (USD)</th></tr></thead>
-          <tbody>${rowsData.map(r => `<tr><td><strong>${r.c.name}</strong></td><td>${r.c.ownerName}</td><td class="num">${r.c.feePct}%</td><td class="num"><strong>${fmtUsd(r.usd)}</strong></td><td class="num"><strong>${fmtVnd(r.vnd)}</strong></td><td class="num">${fmtUsd(r.feeUsd)}</td></tr>`).join('')}</tbody>
-          <tfoot><tr><td colspan="3">TỔNG CỘNG</td><td class="num">${fmtUsd(totUsd)}</td><td class="num">${fmtVnd(totVnd)}</td><td class="num">${fmtUsd(totFee)}</td></tr></tfoot>
-        </table></div>
-      </div>`;
-
-    document.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { state.reportGranularity = b.dataset.rg; render(); });
-    document.getElementById('repCurr').onchange = e => { state.reportCurrency = e.target.value; render(); };
-    document.getElementById('btnExportCsv').onclick = () => {
-      const lines = ['Khach hang,Sale,Fee %,Spend USD,Spend VND,Fee USD'];
-      rowsData.forEach(r => lines.push(`"${r.c.name}","${r.c.ownerName}",${r.c.feePct},${r.usd},${r.vnd},${r.feeUsd.toFixed(2)}`));
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' }));
-      a.download = `ikigaicy-spend-${state.reportGranularity}.csv`;
-      a.click();
-      toast('Đã xuất CSV');
-    };
-  }
-
-  function bindSearch() {
-    const sb = document.getElementById('searchBox');
-    if (sb) sb.oninput = e => { state.search = e.target.value; render(); };
-  }
+  function bindSearch() { const sb = document.getElementById('searchBox'); if (sb) sb.oninput = e => { state.search = e.target.value; render(); }; }
   function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
 
   function render() {
     syncNav();
+    document.documentElement.setAttribute('data-theme', state.theme);
     document.body.classList.toggle('hide-task-ids', !state.showTaskIds);
     if (state.route === 'dashboard') renderDashboard();
-    else if (state.route === 'finance') renderFinance();
+    else if (state.route === 'report-sales') renderReportSales();
+    else if (state.route === 'report-spend') renderReportSpend();
+    else if (state.route === 'report-cashback') renderReportCashback();
     else if (state.route === 'employees') renderEmployees();
     else if (state.route === 'crm') renderCrm();
     else if (state.route === 'bc') renderBcs();
     else if (state.route === 'ad-accounts') renderAdAccounts();
-    else if (state.route === 'reports') renderReports();
     bindTaskTags();
   }
 
   document.querySelectorAll('.sb-item').forEach(el => el.onclick = () => setRoute(el.dataset.route));
-  document.getElementById('roleSwitcher').onchange = e => { state.role = e.target.value; toast('Đã chuyển quyền: ' + state.role); render(); };
-  document.getElementById('toggleTaskIds').onclick = function () {
-    state.showTaskIds = !state.showTaskIds;
-    this.classList.toggle('on', state.showTaskIds);
-    render();
-  };
-  document.getElementById('openV2Preview').onclick = () => {
-    document.getElementById('modalBox').classList.add('modal-lg');
-    document.getElementById('modalBox').innerHTML = `
-      <div class="modal-head"><span>Preview Đợt 2 (31/03) — Ví Khách hàng IkigaiX</span><button class="btn btn-sm" id="closeModal">Đóng</button></div>
-      <div class="modal-body">
-        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
-          <div class="kpi-card"><div class="kpi-label">Ví khách (Wallet)</div><div class="kpi-val">$10,000</div><div class="kpi-meta"><span>Nạp $10,600 · Phí 6%</span></div></div>
-          <div class="kpi-card"><div class="kpi-label">Cổng thanh toán</div><div class="kpi-val" style="font-size:16px;">Wire · USDT · USDC · Payoneer</div><div class="kpi-meta"><span>Kế toán duyệt tay</span></div></div>
-          <div class="kpi-card"><div class="kpi-label">TikTok API v1.3</div><div class="kpi-val" style="font-size:16px;">Khả thi ~95%</div><div class="kpi-meta"><span>/bc/transfer/ · /bc/partner/add/</span></div></div>
-        </div>
-      </div>
-      <div class="modal-foot"><button class="btn btn-primary" id="cancelModal">Đóng</button></div>`;
-    document.getElementById('modalBackdrop').classList.add('open');
-    document.getElementById('closeModal').onclick = document.getElementById('cancelModal').onclick = () => {
-      document.getElementById('modalBox').classList.remove('modal-lg');
-      closeModal();
-    };
-  };
+  document.getElementById('roleSwitcher').onchange = e => { state.role = e.target.value; toast('Quyền: ' + state.role); render(); };
+  document.getElementById('toggleTaskIds').onclick = function () { state.showTaskIds = !state.showTaskIds; this.classList.toggle('on', state.showTaskIds); render(); };
+  document.getElementById('toggleTheme').onclick = function () { state.theme = state.theme === 'light' ? 'dark' : 'light'; this.classList.toggle('on', state.theme === 'dark'); document.getElementById('themeLabel').textContent = state.theme === 'dark' ? 'Light' : 'Dark'; render(); };
   document.getElementById('drawerBackdrop').onclick = e => { if (e.target.id === 'drawerBackdrop') e.target.classList.remove('open'); };
 
   function loadHash() {
     const h = window.location.hash.replace('#', '');
-    if (h === 'finance-ledger') { state.route = 'finance'; state.financeTab = 'ledger'; }
-    else if (['dashboard', 'finance', 'employees', 'crm', 'bc', 'ad-accounts', 'reports'].includes(h)) state.route = h;
+    if (['dashboard', 'report-sales', 'report-spend', 'report-cashback', 'employees', 'crm', 'bc', 'ad-accounts'].includes(h)) state.route = h;
     render();
   }
   window.addEventListener('hashchange', loadHash);
