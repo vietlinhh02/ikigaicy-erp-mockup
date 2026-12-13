@@ -9,7 +9,7 @@
   BUTTON FILLS: Primary: filled (accent), Secondary: outlined (background + border), Approve/Export: filled-dark (ink), Danger: tint-pink
 -->
 <!doctype html>
-<html lang="vi" data-theme="light">
+<html lang="vi" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -163,6 +163,48 @@
     color: var(--muted-foreground);
     padding: 12px 8px 4px;
   }
+  .sb-group-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+    padding: 10px 8px 4px;
+    cursor: pointer;
+    border-radius: var(--radius);
+  }
+  .sb-group-btn:hover { color: var(--foreground); }
+  .sb-group-btn .chev { transition: transform 180ms ease; display: inline-flex; }
+  .sb-group-btn.collapsed .chev { transform: rotate(-90deg); }
+  .sb-group-items.collapsed { display: none; }
+  .mobile-menu-btn {
+    display: none;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--foreground);
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sb-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--backdrop);
+    z-index: 65;
+  }
+  .sb-backdrop.open { display: block; }
   .sb-item {
     width: 100%;
     border: none;
@@ -568,11 +610,77 @@
   .toast.show { display: block; }
   .checkbox-cell { text-align: center; }
   .checkbox-cell input { width: 15px; height: 15px; cursor: pointer; accent-color: var(--accent); }
+  /* Dropdowns */
+  .dd-wrap { position: relative; display: inline-block; }
+  .dd-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    min-width: 230px;
+    background: var(--popover);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--fl-shadow-popover);
+    padding: 6px;
+    z-index: 70;
+    display: none;
+  }
+  .dd-menu.open { display: block; }
+  .dd-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--popover-foreground);
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .dd-item:hover, .dd-item.active { background: var(--accent-wash); color: var(--foreground); }
+  .dd-item-desc { display: block; font-size: 11px; color: var(--muted-foreground); font-weight: 400; margin-top: 1px; }
+  .dd-sep { height: 1px; background: var(--border); margin: 4px 0; }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .mobile-menu-btn { display: inline-flex; }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 70;
+      transform: translateX(-100%);
+      transition: transform 240ms cubic-bezier(0.76, 0, 0.24, 1);
+      box-shadow: var(--fl-shadow-popover);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .metric-rail { grid-template-columns: repeat(2, 1fr); }
+    .metric-cell { border-bottom: 1px solid var(--border); }
+    .two-col { grid-template-columns: 1fr; }
+    .pipeline-cols, .tasks-cols { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .topbar { padding: 0 12px; gap: 8px; }
+    .tb-crumb { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; max-width: 145px; }
+    .hide-sm { display: none; }
+    .content-scroll { padding: 14px 12px 28px; }
+    .metric-rail, .pipeline-cols, .tasks-cols, .form-grid { grid-template-columns: 1fr; }
+    .metric-cell { border-right: none; }
+    .search-input { min-width: 0; width: 100%; }
+    .ph-right { width: 100%; }
+  }
 </style>
 </head>
 <body>
 
-<aside class="sidebar">
+<div class="sb-backdrop" id="sbBackdrop"></div>
+<aside class="sidebar" id="sidebar">
   <div class="sb-brand">
     <div class="sb-logo">IK</div>
     <div>
@@ -581,23 +689,28 @@
     </div>
   </div>
   <nav class="sb-nav">
-    <div class="sb-group">Báo cáo &amp; CEO (3.4)</div>
-    <button class="sb-item active" data-route="dashboard">
-      <span class="sb-item-left"><span data-ico="dashboard"></span>Dashboard CEO</span>
-      <span class="sb-spec-pill">3.4.1</span>
+    <button type="button" class="sb-group-btn" data-toggle-group="grp34">
+      <span>Báo cáo &amp; CEO (3.4)</span>
+      <span class="chev" data-ico="chevron"></span>
     </button>
-    <button class="sb-item" data-route="report-sales">
-      <span class="sb-item-left"><span data-ico="award"></span>Hiệu suất Sale &amp; KPI</span>
-      <span class="sb-spec-pill">3.4.1</span>
-    </button>
-    <button class="sb-item" data-route="report-spend">
-      <span class="sb-item-left"><span data-ico="chart"></span>Chi tiêu USD / VND</span>
-      <span class="sb-spec-pill">3.4.1</span>
-    </button>
-    <button class="sb-item" data-route="report-cashback">
-      <span class="sb-item-left"><span data-ico="percent"></span>Phí dịch vụ &amp; Cashback</span>
-      <span class="sb-spec-pill">3.4.1</span>
-    </button>
+    <div class="sb-group-items" id="grp34">
+      <button class="sb-item active" data-route="dashboard">
+        <span class="sb-item-left"><span data-ico="dashboard"></span>Dashboard CEO</span>
+        <span class="sb-spec-pill">3.4.1</span>
+      </button>
+      <button class="sb-item" data-route="report-sales">
+        <span class="sb-item-left"><span data-ico="award"></span>Hiệu suất Sale &amp; KPI</span>
+        <span class="sb-spec-pill">3.4.1</span>
+      </button>
+      <button class="sb-item" data-route="report-spend">
+        <span class="sb-item-left"><span data-ico="chart"></span>Chi tiêu USD / VND</span>
+        <span class="sb-spec-pill">3.4.1</span>
+      </button>
+      <button class="sb-item" data-route="report-cashback">
+        <span class="sb-item-left"><span data-ico="percent"></span>Phí dịch vụ &amp; Cashback</span>
+        <span class="sb-spec-pill">3.4.1</span>
+      </button>
+    </div>
 
     <div class="sb-group">Kinh doanh (3.2)</div>
     <button class="sb-item" data-route="crm">
@@ -605,15 +718,20 @@
       <span class="sb-spec-pill">3.2.1</span>
     </button>
 
-    <div class="sb-group">Vận hành TikTok (3.3)</div>
-    <button class="sb-item" data-route="bc">
-      <span class="sb-item-left"><span data-ico="building"></span>Business Center</span>
-      <span class="sb-spec-pill">3.3.1</span>
+    <button type="button" class="sb-group-btn" data-toggle-group="grp33">
+      <span>Vận hành TikTok (3.3)</span>
+      <span class="chev" data-ico="chevron"></span>
     </button>
-    <button class="sb-item" data-route="ad-accounts">
-      <span class="sb-item-left"><span data-ico="target"></span>Ad Accounts &amp; Tasks</span>
-      <span class="sb-spec-pill">3.3.1</span>
-    </button>
+    <div class="sb-group-items" id="grp33">
+      <button class="sb-item" data-route="bc">
+        <span class="sb-item-left"><span data-ico="building"></span>Business Center</span>
+        <span class="sb-spec-pill">3.3.1</span>
+      </button>
+      <button class="sb-item" data-route="ad-accounts">
+        <span class="sb-item-left"><span data-ico="target"></span>Ad Accounts &amp; Tasks</span>
+        <span class="sb-spec-pill">3.3.1</span>
+      </button>
+    </div>
 
     <div class="sb-group" id="sbSysGroup">Hệ thống (3.1)</div>
     <button class="sb-item" data-route="employees" id="navEmployees">
@@ -631,23 +749,63 @@
 <div class="app-main">
   <header class="topbar">
     <div class="tb-left">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu điều hướng">
+        <span data-ico="menu"></span>
+      </button>
       <span class="tb-crumb" id="tbCrumb">Dashboard CEO</span>
-      <span id="tbMainTaskTag"></span>
+      <span id="tbMainTaskTag" class="hide-sm"></span>
     </div>
     <div class="tb-right">
-      <button class="toggle-pill on" id="toggleTaskIds">
+      <div class="dd-wrap">
+        <button type="button" class="toggle-pill" id="quickActionBtn">
+          <span data-ico="plus"></span><span class="hide-sm">Tạo nhanh</span><span data-ico="chevron"></span>
+        </button>
+        <div class="dd-menu" id="quickActionMenu">
+          <button type="button" class="dd-item" data-qa="new-customer">
+            <span data-ico="users"></span>
+            <span>Khách hàng mới (CRM)<span class="dd-item-desc">Thêm vào Pipeline cột New</span></span>
+          </button>
+          <button type="button" class="dd-item" data-qa="new-employee" id="qaNewEmp">
+            <span data-ico="shield"></span>
+            <span>Nhân viên mới (RBAC)<span class="dd-item-desc">Cấp tài khoản &amp; vai trò</span></span>
+          </button>
+          <button type="button" class="dd-item" data-qa="sync-now">
+            <span data-ico="refresh"></span>
+            <span>Đồng bộ TikTok API<span class="dd-item-desc">Kéo số liệu BC &amp; Ad Accounts</span></span>
+          </button>
+          <div class="dd-sep"></div>
+          <a class="dd-item" href="https://peanuttt666s.atlassian.net/wiki/spaces/IKIGAIERP/pages/65947/ERP+Ikigaicy+T+ng+quan+L+tr+nh" target="_blank" rel="noopener">
+            <span data-ico="external"></span>
+            <span>Mở Spec Confluence<span class="dd-item-desc">Space IKIGAIERP (23 trang)</span></span>
+          </a>
+        </div>
+      </div>
+
+      <button class="toggle-pill on hide-sm" id="toggleTaskIds">
         <span data-ico="tag"></span><span>Hiện Task ID</span>
       </button>
-      <button class="toggle-pill" id="toggleTheme">
-        <span data-ico="moon"></span><span id="themeLabel">Dark</span>
+      <button class="toggle-pill on" id="toggleTheme" title="Chuyển Light / Dark mode">
+        <span data-ico="moon"></span><span id="themeLabel">Light</span>
       </button>
-      <div class="role-box">
-        <span>Quyền:</span>
-        <select id="roleSwitcher">
-          <option value="ADMIN">CEO / Admin (Hoàng)</option>
-          <option value="SALES">Sale A (Linh)</option>
-          <option value="AM">AM / Vận hành (Hải)</option>
-        </select>
+
+      <div class="dd-wrap">
+        <button type="button" class="toggle-pill" id="roleDropdownBtn">
+          <span id="roleBtnLabel">CEO / Admin</span><span data-ico="chevron"></span>
+        </button>
+        <div class="dd-menu" id="roleDropdownMenu">
+          <button type="button" class="dd-item active" data-role-opt="ADMIN">
+            <span data-ico="shield"></span>
+            <span>CEO / Admin (Hoàng)<span class="dd-item-desc">Xem toàn bộ công ty &amp; Nhân sự</span></span>
+          </button>
+          <button type="button" class="dd-item" data-role-opt="SALES">
+            <span data-ico="users"></span>
+            <span>Sale A (Linh)<span class="dd-item-desc">Chỉ thấy khách &amp; TK của mình</span></span>
+          </button>
+          <button type="button" class="dd-item" data-role-opt="AM">
+            <span data-ico="building"></span>
+            <span>AM / Vận hành (Hải)<span class="dd-item-desc">Sửa cờ sync &amp; gắn Ad Account</span></span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -679,6 +837,8 @@
     refresh: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
     download: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
     plus: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+    chevron: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+    menu: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
   };
 
   document.querySelectorAll('[data-ico]').forEach(el => {
@@ -705,7 +865,7 @@
   const state = {
     route: 'dashboard',
     role: 'ADMIN',
-    theme: 'light',
+    theme: 'dark',
     showTaskIds: true,
     empView: 'kanban',
     crmView: 'kanban',
@@ -819,8 +979,13 @@
     const hideEmp = state.role !== 'ADMIN';
     document.getElementById('navEmployees').classList.toggle('hidden', hideEmp);
     document.getElementById('sbSysGroup').style.display = hideEmp ? 'none' : 'block';
+    const qaEmp = document.getElementById('qaNewEmp');
+    if (qaEmp) qaEmp.style.display = hideEmp ? 'none' : 'flex';
     if (hideEmp && state.route === 'employees') state.route = 'dashboard';
     document.querySelectorAll('.sb-item').forEach(b => b.classList.toggle('active', b.dataset.route === state.route));
+    const roleLabels = { ADMIN: 'CEO / Admin', SALES: 'Sale A (Linh)', AM: 'AM / Vận hành' };
+    document.getElementById('roleBtnLabel').textContent = roleLabels[state.role] || state.role;
+    document.querySelectorAll('[data-role-opt]').forEach(el => el.classList.toggle('active', el.dataset.roleOpt === state.role));
   }
 
   function setRoute(r) {
@@ -1299,8 +1464,70 @@
     bindTaskTags();
   }
 
-  document.querySelectorAll('.sb-item').forEach(el => el.onclick = () => setRoute(el.dataset.route));
-  document.getElementById('roleSwitcher').onchange = e => { state.role = e.target.value; toast('Quyền: ' + state.role); render(); };
+  function closeMenus() {
+    document.querySelectorAll('.dd-menu.open').forEach(m => m.classList.remove('open'));
+  }
+  function closeMobileSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sbBackdrop').classList.remove('open');
+  }
+
+  document.querySelectorAll('.sb-item').forEach(el => el.onclick = () => { closeMobileSidebar(); setRoute(el.dataset.route); });
+  document.querySelectorAll('[data-toggle-group]').forEach(btn => {
+    btn.onclick = () => {
+      btn.classList.toggle('collapsed');
+      document.getElementById(btn.dataset.toggleGroup).classList.toggle('collapsed');
+    };
+  });
+
+  document.getElementById('mobileMenuBtn').onclick = () => {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sbBackdrop').classList.add('open');
+  };
+  document.getElementById('sbBackdrop').onclick = closeMobileSidebar;
+
+  document.getElementById('quickActionBtn').onclick = e => {
+    e.stopPropagation();
+    const m = document.getElementById('quickActionMenu');
+    const was = m.classList.contains('open');
+    closeMenus();
+    if (!was) m.classList.add('open');
+  };
+  document.getElementById('roleDropdownBtn').onclick = e => {
+    e.stopPropagation();
+    const m = document.getElementById('roleDropdownMenu');
+    const was = m.classList.contains('open');
+    closeMenus();
+    if (!was) m.classList.add('open');
+  };
+  document.querySelectorAll('[data-role-opt]').forEach(el => {
+    el.onclick = () => {
+      state.role = el.dataset.roleOpt;
+      closeMenus();
+      toast('Quyền: ' + state.role);
+      render();
+    };
+  });
+  document.querySelectorAll('[data-qa]').forEach(el => {
+    el.onclick = () => {
+      closeMenus();
+      const act = el.dataset.qa;
+      if (act === 'new-customer') { setRoute('crm'); document.getElementById('btnNewCust')?.click(); }
+      else if (act === 'new-employee') { setRoute('employees'); document.getElementById('btnNewEmp')?.click(); }
+      else if (act === 'sync-now') { state.lastSync = 'Vừa xong'; toast('Đã xếp lịch đồng bộ TikTok API'); render(); }
+    };
+  });
+
+  document.addEventListener('click', closeMenus);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeMenus();
+      closeMobileSidebar();
+      closeModal();
+      document.getElementById('drawerBackdrop').classList.remove('open');
+    }
+  });
+
   document.getElementById('toggleTaskIds').onclick = function () { state.showTaskIds = !state.showTaskIds; this.classList.toggle('on', state.showTaskIds); render(); };
   document.getElementById('toggleTheme').onclick = function () { state.theme = state.theme === 'light' ? 'dark' : 'light'; this.classList.toggle('on', state.theme === 'dark'); document.getElementById('themeLabel').textContent = state.theme === 'dark' ? 'Light' : 'Dark'; render(); };
   document.getElementById('drawerBackdrop').onclick = e => { if (e.target.id === 'drawerBackdrop') e.target.classList.remove('open'); };
